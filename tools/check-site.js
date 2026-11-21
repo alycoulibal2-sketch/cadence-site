@@ -45,7 +45,7 @@ const pages = [
   ['changelog.html', {}],
 ];
 const widths = [360, 820, 1366];
-const SECTIONS = ['#cadence-ai', '#preview', '#safety', '#pricing', '#features', '#compare', '#download', '#smartscreen', '#faq'];
+const SECTIONS = ['#founders-offer', '#safety', '#pricing', '#features', '#compare', '#download', '#smartscreen', '#faq'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const PROBE = `(() => {

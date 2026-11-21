@@ -97,7 +97,7 @@ const page = `<!DOCTYPE html>
     <nav class="nav-main" aria-label="Main">
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#features">Animator</a></li>
-        <li><a href="index.html#cadence-ai">Cadence AI <span class="nav-pill">Soon</span></a></li>
+        <li><a href="index.html#vfx">VFX</a></li>
         <li><a href="learn.html">Learn</a></li>
         <li><a href="docs.html">Docs</a></li>
         <li><a href="pricing.html">Pricing</a></li>
@@ -156,7 +156,7 @@ ${body}    </ul>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
           <li><a href="index.html#features">Animator</a></li>
-          <li><a href="index.html#cadence-ai">Cadence AI</a></li>
+          <li><a href="index.html#vfx">VFX</a></li>
           <li><a href="learn.html">Learn</a></li>
           <li><a href="docs.html">Docs</a></li>
           <li><a href="pricing.html">Pricing</a></li>

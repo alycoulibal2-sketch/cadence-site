@@ -178,11 +178,10 @@
   var PALETTE = [
     { label: 'Download Cadence', group: 'Get it', href: 'index.html#download' },
     { label: 'The animator — free, here today', group: 'Product', href: 'index.html#features' },
-    { label: 'Cadence AI — coming soon', group: 'Product', href: 'index.html#cadence-ai' },
-    { label: 'Get notified when Cadence AI ships', group: 'Product', href: 'index.html#notify' },
+    { label: 'Founders — $59 once, Pro forever', group: 'Product', href: 'index.html#founders-offer' },
     { label: 'Animate — IK, onion skin, Moon keybinds', group: 'Product', href: 'index.html#animate' },
     { label: 'VFX Studio and the procedural engine', group: 'Product', href: 'index.html#vfx' },
-    { label: 'Roblox Studio sync and Claude', group: 'Product', href: 'index.html#studio' },
+    { label: 'Two-way Roblox Studio sync', group: 'Product', href: 'index.html#studio' },
     { label: 'Compared to Moon Animator 2', group: 'Product', href: 'index.html#compare' },
     { label: 'Frequently asked questions', group: 'Product', href: 'index.html#faq' },
     { label: 'Pricing — Free, Pro, Studio', group: 'Plans', href: 'pricing.html' },
