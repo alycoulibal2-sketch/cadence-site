@@ -92,7 +92,8 @@
       <p data-pay="closed"><strong>Card payments are being switched on.</strong> The free animator works today; the paid buttons go live within days, and until then nothing here can charge you.</p>
     </div>
 
-    <div class="plans">
+    <div class="status" id="buyStatus" aria-live="polite"></div>
+<div class="plans">
       <!-- Free -->
       <article class="plan" aria-labelledby="plan-free">
         <div class="plan-top"><h2 id="plan-free">Free</h2><span class="chip">Forever</span></div>
@@ -182,7 +183,7 @@
       <div class="founders-main">
         <div class="title-row"><h2 id="founders-h">Founders &mdash; $59 once, Pro forever</h2><span class="chip">First 100 only</span></div>
         <p>Pay once, keep Pro for good. No renewals, ever.</p>
-        <p class="founders-old"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Already bought Pro? You&rsquo;re a Founder &mdash; your key keeps working. <a href="account.html">Check your key</a></span></p>
+        <p class="founders-old"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Already bought Pro before? You&rsquo;re a Founder &mdash; write to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a> and we move it to your Google account.</span></p>
       </div>
       <!-- Shown only when the licence service answers /stats with a Founders
            count; until then "First 100 only" above is the whole claim. -->
@@ -235,6 +236,7 @@
         <div class="qa">
           <h3>When can I buy a plan?</h3>
           <p data-pay="closed">Within days: card payments are being switched on. Until then the animator is free and complete, and nothing here can charge you.</p>
+          <p data-pay="open" hidden>Now: press a plan&rsquo;s button and sign in with Google. Checkout is Stripe; the plan goes on your Google account.</p>
         </div>
         <div class="qa">
           <h3>What does Pro add?</h3>
@@ -254,7 +256,7 @@
         </div>
         <div class="qa">
           <h3>I bought the old Pro. What happens?</h3>
-          <p>You&rsquo;re a Founder: Pro forever, including everything new that Pro gets. There&rsquo;s nothing to do &mdash; your key keeps working.</p>
+          <p>You&rsquo;re a Founder: Pro forever, including everything new that Pro gets. Write to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a> from the email you paid with and we move it to your Google account.</p>
         </div>
       </section>
     </div>
@@ -308,6 +310,7 @@
 </div>
 
 <script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/account.js"></script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/stats.js" defer></script>
 </body>

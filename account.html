@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your licence key — Cadence by Corvexsa</title>
+<title>Your account — Cadence by Corvexsa</title>
 <meta name="description" content="Check a Cadence licence key: which plan it is, and how to enter it in the app. Your email is your account; there is nothing to sign up for.">
 <meta name="theme-color" content="#0a0a0e">
 <meta name="robots" content="noindex">
@@ -65,48 +65,26 @@
 <main id="main">
   <div class="shell shell-narrow">
     <div class="page-hero">
-      <p class="eyebrow">Your licence key</p>
-      <h1>Your email is your account.</h1>
-      <p class="lede">There is nothing to register and no password to remember, and you never need an account to use the free app. Enter the email you paid with and your key to check them.</p>
+      <p class="eyebrow">Your account</p>
+      <h1>Your Google account is your Cadence account.</h1>
+      <p class="lede">No keys and no passwords to remember. Sign in with Google here and in the app, and your plan follows you to any PC. You never need an account to use the free animator.</p>
     </div>
-
     <div class="grid grid-2" style="align-items:start">
-      <div class="panel panel-accent">
-        <h2>Check a licence key</h2>
-        <p class="small muted" style="margin-bottom:18px">A key looks like five groups of letters and digits, and belongs to the email used at checkout.</p>
-
-        <div class="note note-warn status" id="accountClosed">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-          <span><strong>Key checks aren&rsquo;t connected on this site right now.</strong> Your key still works in the app, which checks it itself. <a href="pricing.html">About the plans &rarr;</a></span>
-        </div>
-
-        <form class="form" id="accountForm" style="margin-top:16px" novalidate>
-          <div class="field">
-            <label for="accountEmail">Email used at checkout</label>
-            <input class="input" id="accountEmail" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
-          </div>
-          <div class="field">
-            <label for="accountKey">Licence key</label>
-            <input class="input mono" id="accountKey" name="key" type="text" autocomplete="off" spellcheck="false" required placeholder="XXXX-XXXX-XXXX-XXXX-XXXX">
-            <span class="hint">Shown on your thank-you page after checkout. Never post it in a public issue.</span>
-          </div>
-          <button class="btn btn-primary" type="submit">Check this key</button>
-          <div class="status" id="accountStatus" aria-live="polite"></div>
-        </form>
+      <div class="panel panel-accent" id="acct">
+        <div id="acctOut"><p>Loading&hellip;</p><noscript><p>Signing in needs JavaScript.</p></noscript></div>
+        <div class="status" id="acctStatus" aria-live="polite"></div>
       </div>
-
       <div class="panel">
-        <h2>How a key works</h2>
+        <h2>How it works</h2>
         <ol class="steps">
-          <li><strong>Pro is the same download</strong><span>There is no separate Pro installer. <a href="index.html#download">Download Cadence</a> like anyone else &mdash; or keep the copy you already have.</span></li>
-          <li><strong>Enter the key in the app</strong><span>Press <kbd>Ctrl</kbd>&nbsp;<kbd>K</kbd> and run <em>Cadence Pro: enter your key</em>, then paste your key with the email you paid with. The Pro features switch on in that copy.</span></li>
-          <li><strong>Lost it?</strong><span>The key was shown on your thank-you page and isn&rsquo;t emailed. Write to <span data-support><a href="mailto:support@corvexsa.com">support@corvexsa.com</a></span> from the purchase email with your Stripe receipt, and it is re-sent.</span></li>
+          <li><strong>Pro is the same download</strong><span>There is no separate Pro installer. <a href="index.html#download">Download Cadence</a> like anyone else, or keep the copy you have.</span></li>
+          <li><strong>Sign in, in the app</strong><span>Click <em>Account</em> at the top right of Cadence and choose <em>Sign in with Google</em>. A page opens here; sign in, and the app picks it up by itself.</span></li>
+          <li><strong>That&rsquo;s it</strong><span>The Pro tools switch on at once. Cancel or change your plan any time with <em>Manage plan</em> on this page.</span></li>
         </ol>
         <div class="note note-good" style="margin-top:20px">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          <span><strong>Bought Pro before the new plans?</strong> You&rsquo;re a Founder: Pro forever, nothing to renew. Your key keeps working.</span>
+          <span><strong>Bought Pro before the new plans?</strong> Write to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a> from the email you paid with, and we move your purchase to your Google account as a Founder (Pro forever).</span>
         </div>
-        <p class="small muted" style="margin-top:18px">What a key check sends, and what the licence server keeps (nothing): <a href="privacy.html">the ten-line privacy policy</a>. Refunds: 14 days, no questions. Plans and Manage plan open with <a href="pricing.html">the new plans</a>.</p>
+        <p class="small muted" style="margin-top:18px">What signing in sends, and what we keep: <a href="privacy.html">the privacy policy</a>. Refunds: 14 days, no questions.</p>
       </div>
     </div>
   </div>
@@ -159,6 +137,7 @@
 </div>
 
 <script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/account.js"></script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/stats.js" defer></script>
 </body>

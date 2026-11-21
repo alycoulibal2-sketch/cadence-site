@@ -132,7 +132,7 @@
           <h2 id="req-h"><span data-req="default">How &ldquo;Ask a parent&rdquo; works</span><span data-req="request" hidden>Your child sent you this link</span></h2>
           <span class="from" data-req="request" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.8.5l2.7-2.7a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"/><path d="M14 10.5a4.5 4.5 0 0 0-6.8-.5l-2.7 2.7a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"/></svg>From your child&rsquo;s PC</span>
         </div>
-        <p class="intro" data-req="default">When paid plans open, your child can tap <strong>Ask a parent</strong> in Cadence. It makes a link and a QR code that open this page for you, so you can see what they&rsquo;re asking for and decide.</p>
+        <p class="intro" data-req="default">Your child can tap <strong>Ask a parent</strong> in Cadence. It makes a link and a QR code that open this page for you, so you can see what they&rsquo;re asking for and decide.</p>
         <p class="intro" data-req="request" hidden>They&rsquo;d like <strong id="reqPlanName">Cadence Pro</strong>. Here&rsquo;s what it is and how paying will work.</p>
 
         <ul class="request-plans" id="reqPlans">
@@ -143,17 +143,9 @@
           <li data-plan="founder" hidden><span class="name">Founders, Pro forever <span class="chip asked">Requested</span></span><span class="price">$59<small> once</small></span></li>
         </ul>
 
-        <div class="plan-cta">
-          <button type="button" data-buy="request" class="btn btn-soon" aria-disabled="true" title="Payments open soon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
-            Opening soon
-          </button>
-        </div>
-        <p class="calm" role="status">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          <span><strong>Payments open soon &mdash; nothing to do yet.</strong> <span data-req="request" hidden>Nothing has been charged and nothing is waiting for you. You can close this page.</span></span>
-        </p>
-        <p class="after">When payments open, paying here will switch the plan on by itself on your child&rsquo;s PC. Your child never types a card or an email.</p>
+        <div id="askPay" hidden></div>
+        <div class="status" id="askStatus" aria-live="polite"></div>
+        <p class="after" data-req="default">Your child asks from Cadence (<em>Account</em>, then <em>Ask a parent</em>); the link opens this page with their request, and you pay here with Stripe. The plan appears on their account by itself. They never type a card.</p>
 
         <div class="request-foot">
           <p>
@@ -219,6 +211,7 @@
 </div>
 
 <script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/account.js"></script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/stats.js" defer></script>
 </body>

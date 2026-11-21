@@ -1,18 +1,13 @@
 /* ==========================================================================
-   Cadence by Corvexsa — site configuration
+   Cadence by Corvexsa — site configuration (2026-11-21: accounts, no keys)
 
-   Every value is a plain string; an EMPTY string means "not open yet" and the
-   pages render an honest state for it (never a fake or broken link, never an
-   invented number).
+   API      the Cadence API (Cloudflare Worker services/cadence-api in the
+            remake repo). EMPTY = payments not switched on yet: the paid
+            buttons stay "Opening soon" and nothing can charge anyone.
+   FIREBASE the Firebase web config for Google sign-in. These values are
+            public by design (they identify the project, they grant nothing).
 
-   Payments are NOT open. The paid plans (Pro, Studio, Founders) are written
-   in the HTML as "Opening soon" buttons that link nowhere, and no page links
-   to a checkout. The old one-time $9 / $12 Payment Links were removed from
-   the site on 2026-09-27; wiring the new plans' links is a separate, later
-   step (CadenceAI/design/research/money.md §13 step 3) that needs Aly's
-   "go live" first.
-
-   Loaded before site.js on every page.
+   Loaded before site.js and account.js on every page.
    ========================================================================== */
 
 window.CADENCE_CONFIG = {
@@ -24,7 +19,15 @@ window.CADENCE_CONFIG = {
      and the v2 answers (tier founder / pro / studio) are understood. The service
      must list this site's origin in its ALLOWED_ORIGINS, or the browser blocks
      the answer. Empty: account.html and thanks.html say checks aren't connected. */
-  LICENSE_API: 'https://cadence-license.onrender.com',
+  API: 'https://cadence-api.corvexsa.com',
+  FIREBASE: {
+    apiKey: 'AIzaSyBg53flKUyl9SFs2bZ90JW7_BJuBT_6SdQ',
+    authDomain: 'cadence-848d8.firebaseapp.com',
+    projectId: 'cadence-848d8',
+    appId: '1:47735061362:web:f63fd2b30613dc8aa1fbeb'
+  },
+  /* the Founders count on pricing.html reads {LICENSE_API}/stats: same as API */
+  LICENSE_API: 'https://cadence-api.corvexsa.com',
 
   /* The support address shown on every contact line. It must be a Corvexsa
      address, never a personal one. Empty: the pages show "[SUPPORT EMAIL]". */
