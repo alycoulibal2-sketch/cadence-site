@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  var REPO = 'alycoulibal2-sketch/Cadence-Animator';
+  var REPO = 'alycoulibal2-sketch/Cadence-Animator-Releases'; // the releases (1.0.0): the code repository is private
   var API = 'https://api.github.com/repos/' + REPO;
   var CONFIG = window.CADENCE_CONFIG || {};
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,26 +177,25 @@
 
   var PALETTE = [
     { label: 'Download Cadence', group: 'Get it', href: 'index.html#download' },
-    { label: 'The animator — free, here today', group: 'Product', href: 'index.html#features' },
-    { label: 'Founders — $59 once, Pro forever', group: 'Product', href: 'index.html#founders-offer' },
-    { label: 'Animate — IK, onion skin, Moon keybinds', group: 'Product', href: 'index.html#animate' },
-    { label: 'VFX Studio and the procedural engine', group: 'Product', href: 'index.html#vfx' },
+    { label: 'What is in Cadence 1.0', group: 'Product', href: 'index.html#features' },
+    { label: 'Try it free for 7 days, then $8 once', group: 'Product', href: 'index.html#offer' },
+    { label: 'Pose key by key — IK, FK, pivots', group: 'Product', href: 'index.html#animate' },
+    { label: 'Effects from Roblox pieces', group: 'Product', href: 'index.html#vfx' },
     { label: 'Two-way Roblox Studio sync', group: 'Product', href: 'index.html#studio' },
     { label: 'Compared to Moon Animator 2', group: 'Product', href: 'index.html#compare' },
     { label: 'Frequently asked questions', group: 'Product', href: 'index.html#faq' },
-    { label: 'Pricing — Free, Pro, Studio', group: 'Plans', href: 'pricing.html' },
-    { label: 'Founders — Pro forever, first 100', group: 'Plans', href: 'pricing.html#founders' },
+    { label: 'Pricing — Cadence $8, Pro, Studio', group: 'Plans', href: 'pricing.html' },
+    { label: 'Studio — 5 accounts, $2 for each one more', group: 'Plans', href: 'pricing.html#plan-studio' },
     { label: 'For parents', group: 'Plans', href: 'parents.html' },
     { label: 'Ask a parent', group: 'Plans', href: 'parents.html#ask' },
-    { label: 'Your licence key', group: 'Plans', href: 'account.html' },
+    { label: 'Your account and team', group: 'Plans', href: 'account.html' },
     { label: 'Safe by design', group: 'Trust', href: 'index.html#safety' },
-    { label: 'Is it safe? Proof, not claims', group: 'Trust', href: 'safety.html' },
+    { label: 'Is it safe? What it connects to', group: 'Trust', href: 'safety.html' },
     { label: 'Verify a download (SHA-256)', group: 'Trust', href: 'safety.html#verify' },
     { label: 'What Windows will show you', group: 'Trust', href: 'index.html#smartscreen' },
     { label: 'Privacy', group: 'Trust', href: 'privacy.html' },
     { label: 'Changelog', group: 'Project', href: 'changelog.html' },
 
-    { label: 'Tutorials — watch, then do', group: 'Learn', href: 'learn.html' },
     { label: 'Install Cadence', group: 'Docs', href: 'docs.html#install' },
     { label: 'System requirements', group: 'Docs', href: 'docs.html#requirements' },
     { label: 'Connect Roblox Studio', group: 'Docs', href: 'docs.html#studio-setup' },
@@ -208,17 +207,21 @@
     { label: 'VFX Studio guide', group: 'Docs', href: 'docs.html#vfx-guide' },
     { label: 'Procedural engine guide', group: 'Docs', href: 'docs.html#procedural-guide' },
     { label: 'What the engine gained — flocking, liquid, events', group: 'Docs', href: 'docs.html#engine-additions' },
-    { label: 'Plans and your licence key', group: 'Docs', href: 'docs.html#pro' },
+    { label: 'Plans and your account', group: 'Docs', href: 'docs.html#pro' },
+    { label: 'Effects from Roblox pieces', group: 'Docs', href: 'docs.html#effects' },
+    { label: 'Physics: ragdoll, springy parts, falls', group: 'Docs', href: 'docs.html#physics' },
+    { label: 'Animate together, live', group: 'Docs', href: 'docs.html#together' },
+    { label: 'Cutscene export', group: 'Docs', href: 'docs.html#cutscenes' },
+    { label: 'Layers', group: 'Docs', href: 'docs.html#layers' },
     { label: 'Set up MCP for Claude', group: 'Docs', href: 'docs.html#mcp' },
     { label: 'Keyboard shortcuts', group: 'Docs', href: 'docs.html#shortcuts' },
     { label: 'Phone companion', group: 'Docs', href: 'docs.html#mobile' },
     { label: 'Updating Cadence', group: 'Docs', href: 'docs.html#updating' },
-    { label: 'Autosave and recovery', group: 'Docs', href: 'docs.html#autosave' },
+    { label: 'Saving your work', group: 'Docs', href: 'docs.html#autosave' },
     { label: 'Troubleshooting', group: 'Docs', href: 'docs.html#troubleshooting' },
 
-    { label: 'Source code on GitHub', group: 'Project', href: 'https://github.com/' + REPO },
     { label: 'All releases', group: 'Project', href: 'https://github.com/' + REPO + '/releases' },
-    { label: 'Report an issue or a concern', group: 'Project', href: 'https://github.com/' + REPO + '/issues' }
+    { label: 'Report a problem or a concern', group: 'Project', href: 'mailto:support@corvexsa.com' }
   ];
 
   var cmdk = $('#cmdk');
@@ -684,11 +687,11 @@
   }
 
   var PLAN_NAMES = {
+    app: 'Cadence, to keep',
     pro_monthly: 'Cadence Pro, monthly',
     pro_yearly: 'Cadence Pro, yearly',
     studio_monthly: 'Cadence Studio, monthly',
-    studio_yearly: 'Cadence Studio, yearly',
-    founder: 'Founders: Cadence Pro forever'
+    studio_yearly: 'Cadence Studio, yearly'
   };
 
   // One answer from /license or /verify, in words. The v1 service (live until
@@ -758,8 +761,8 @@
     var code = (q.get('c') || q.get('code') || '').trim();
     var askedPlan = (q.get('plan') || '').trim();
     if (/^[A-Za-z0-9_-]{16,200}$/.test(code)) {
-      if (!PLAN_NAMES[askedPlan]) askedPlan = 'pro_yearly';
-      var family = function (p) { return p.indexOf('studio') === 0 ? 'studio' : p === 'founder' ? 'founder' : 'pro'; };
+      if (!PLAN_NAMES[askedPlan]) askedPlan = 'app';
+      var family = function (p) { return p.indexOf('studio') === 0 ? 'studio' : p === 'app' ? 'app' : 'pro'; };
       $$('[data-req="default"]', askCard).forEach(function (el) { el.hidden = true; });
       $$('[data-req="request"]', askCard).forEach(function (el) { el.hidden = false; });
       var reqName = $('#reqPlanName');

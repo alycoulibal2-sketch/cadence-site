@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is Cadence Animator safe? — proof, not claims</title>
-<meta name="description" content="Every safety claim about Cadence Animator linked to the source file that makes it true: open source under MIT, a network audit, what it writes to disk, a script-src 'self' CSP, a browser-side SHA-256 checker, VirusTotal links and how to report a concern.">
+<meta name="description" content="Is Cadence safe? Every place the app connects to, every folder it writes to, how each door is locked, and a hash checker for your download.">
 <meta name="theme-color" content="#0a0a0e">
 <link rel="canonical" href="https://cadence.corvexsa.com/safety.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is Cadence Animator safe? — proof, not claims">
-<meta property="og:description" content="Open source, a network audit, what it writes, no remote code, a hash checker, VirusTotal links, and where to report a concern.">
+<meta property="og:description" content="Every connection the app makes, what it writes, how each door is locked, a hash checker, VirusTotal links, and where to report a concern.">
 <meta property="og:url" content="https://cadence.corvexsa.com/safety.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
@@ -39,7 +39,6 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#features">Animator</a></li>
         <li><a href="index.html#vfx">VFX</a></li>
-        <li><a href="learn.html">Learn</a></li>
         <li><a href="docs.html">Docs</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="parents.html">For parents</a></li>
@@ -69,93 +68,67 @@
   <div class="shell">
     <div class="page-hero">
       <p class="eyebrow">Safety</p>
-      <h1>Is it safe? Here is the proof, not the promise.</h1>
+      <h1>Is it safe? Here is exactly what it does.</h1>
       <p class="lede">
-        A free installer from a small project deserves suspicion. So this page does not ask you to
-        trust anything: every statement links to the exact file on GitHub that makes it true, and the
-        hash checker below works on the file you just downloaded, in your browser, with nothing uploaded.
+        A new installer from a small company deserves suspicion. So this page lists every place the app can
+        connect to, every folder it writes to, and how each door is locked &mdash; and the hash checker below
+        works on the file you just downloaded, in your browser, with nothing uploaded.
       </p>
-      <p class="small muted">Written against Cadence <span data-version>0.14.0</span>. If any line here stops being true, <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/issues">that is a bug in the open</a>.</p>
+      <p class="small muted">Written against Cadence <span data-version>1.0.0</span>. If any line here stops being true, that is a bug: write to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a>.</p>
     </div>
 
     <div class="proof-grid">
       <article class="proof-card wide">
-        <span class="letter">A &middot; Open source</span>
-        <h2>Every line is public, under the MIT licence.</h2>
-        <p>
-          The desktop app, the Roblox Studio plugin, the MCP server, the tests and this website are one
-          public repository. There is no private component and no obfuscated bundle, and the animator
-          depends on no server: only a Pro key is checked online (see B below). Each release is tagged on GitHub
-          (<a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/releases/tag/v0.14.0" data-release-tag>v<span data-version>0.14.0</span></a>)
-          next to the files you download, and the whole thing builds with two commands:
-        </p>
-        <pre><code>git clone https://github.com/alycoulibal2-sketch/Cadence-Animator
-cd Cadence-Animator &amp;&amp; npm install &amp;&amp; npm run dist</code></pre>
-        <p>MIT means you may read it, change it, redistribute it and use it commercially. The only condition is keeping the licence notice with the code.</p>
-        <p class="src">Source: <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/LICENSE">LICENSE</a> <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/package.json">package.json</a> (the build recipe) <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator">the repository</a></p>
-      </article>
-
-      <article class="proof-card wide">
-        <span class="letter">B &middot; Network audit</span>
+        <span class="letter">A &middot; Network</span>
         <h2>It talks to your own machine, and to a few named services when you ask it to.</h2>
-        <p>This is the complete list of places the app can connect to, read from the source. Search <code>src/main.js</code> and <code>src/pro.js</code> for <code>https://</code> and <code>127.0.0.1</code> and you will find exactly these.</p>
+        <p>This is the complete list of places the app can connect to.</p>
         <div class="table-wrap">
           <table>
             <caption class="visually-hidden">Every network destination of the Cadence Animator app</caption>
-            <thead><tr><th scope="col">Destination</th><th scope="col">What</th><th scope="col">When</th><th scope="col">Where in the source</th></tr></thead>
+            <thead><tr><th scope="col">Destination</th><th scope="col">What</th><th scope="col">When</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>127.0.0.1:35747</code></th><td>The Studio bridge. The Roblox Studio plugin polls it; it never accepts a connection from another machine because it is bound to loopback.</td><td>While the app runs</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (<code>BRIDGE_PORT</code>)</td></tr>
-              <tr><th scope="row"><code>127.0.0.1:35748</code></th><td>The MCP endpoint Claude talks to. Loopback only.</td><td>While the app runs</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (<code>MCP_PORT</code>), <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/mcp-server/index.js">mcp-server/index.js</a></td></tr>
-              <tr><th scope="row"><code>127.0.0.1:35749</code></th><td>The phone-companion page server. Loopback only.</td><td>Only after you click Mobile</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/mobileServer.js">src/mobileServer.js</a></td></tr>
-              <tr><th scope="row"><code>users.roblox.com</code></th><td>One POST that turns a username into a user ID. Nothing else is sent.</td><td>Only when you type a username to load an avatar</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (<code>roblox:userId</code>)</td></tr>
-              <tr><th scope="row"><code>assetdelivery.roblox.com</code></th><td>Fetches the meshes and textures a rig references, by asset ID, and caches them on disk.</td><td>Only when a rig you load points at a Roblox asset</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/lib/robloxAssets.js">src/lib/robloxAssets.js</a></td></tr>
-              <tr><th scope="row"><code>github.com</code></th><td>The update check reads the public release list. The download and the install are two separate clicks of yours; <code>autoDownload</code> and <code>autoInstallOnAppQuit</code> are both off.</td><td>A few seconds after launch and on Check for updates (installed build only)</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (<code>autoUpdater</code>)</td></tr>
-              <tr><th scope="row"><code>*.trycloudflare.com</code></th><td>A temporary Cloudflare tunnel so your phone can reach the companion page, gated by a token in the URL. It ends when the app closes.</td><td>Only after you click Mobile. Off by default.</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/mobileTunnel.js">src/mobileTunnel.js</a></td></tr>
-              <tr><th scope="row"><code>cadence-license.onrender.com</code></th><td>Cadence&rsquo;s licence server checks a Pro key: the app sends the email and key you entered, and gets back whether they are valid. The server stores nothing.</td><td>Only if you enter a Pro key: once then, and about once a week after</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/pro.js">src/pro.js</a> (<code>DEFAULT_LICENSE_API</code>, <code>REVERIFY_DAYS</code>)</td></tr>
-              <tr><th scope="row"><code>cadence-stats.alyc70755.workers.dev</code></th><td>Cadence&rsquo;s own anonymous usage counter. It receives a random install number, the version, &ldquo;the app opened&rdquo;, and the seconds spent in the animator, VFX Studio and Cadence FX. No name, email, project or IP address.</td><td>Once at launch, then every five minutes while you use the app (versions after 0.14.0)</td><td><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/usage.js">src/usage.js</a></td></tr>
+              <tr><th scope="row"><code>127.0.0.1:35747</code></th><td>The Studio bridge. The Roblox Studio plugin polls it. Bound to your own machine, and it refuses any request a web browser makes.</td><td>While the app runs</td></tr>
+              <tr><th scope="row"><code>127.0.0.1:35748</code></th><td>The MCP endpoint Claude talks to. Your own machine only, and it refuses any request a web browser makes.</td><td>While the app runs</td></tr>
+              <tr><th scope="row"><code>cadence-api.corvexsa.com</code>, <code>securetoken.googleapis.com</code></th><td>Your Cadence account: the app sends your Google sign-in and gets back what the account has (the free week, the app, a plan), signed so it cannot be faked.</td><td>When you sign in, buy, and when the app opens online</td></tr>
+              <tr><th scope="row"><code>users.roblox.com</code></th><td>One request that turns a username into a user ID.</td><td>Only when you type a username to load an avatar</td></tr>
+              <tr><th scope="row"><code>assetdelivery.roblox.com</code></th><td>Fetches the meshes and textures a rig uses, by asset ID, and keeps them on disk.</td><td>Only when a rig you load uses a Roblox asset</td></tr>
+              <tr><th scope="row"><code>github.com</code></th><td>The update check reads the release list. Downloading and installing are two separate clicks of yours.</td><td>A few seconds after launch and on Check for updates (installed build only)</td></tr>
+              <tr><th scope="row"><code>*.trycloudflare.com</code></th><td>A temporary Cloudflare link to a live session you host, or to your phone. It reaches the session and nothing else on your PC, needs its code or token, and ends when you stop.</td><td>Only when you host a session or turn on the phone link</td></tr>
             </tbody>
           </table>
         </div>
         <p style="margin-top:14px">
-          <strong>What is not on the list:</strong> crash reporting, outside analytics companies, an account
-          server. None exist. The interface windows cannot make a request of their own
-          at all: their Content-Security-Policy is <code>connect-src 'self'</code>, so even a bug in the
-          UI could not phone anywhere.
+          <strong>What is not on the list:</strong> crash reporting, advertising, outside analytics companies.
+          None exist. The app&rsquo;s windows cannot make a request of their own at all: their
+          Content-Security-Policy is <code>connect-src 'self'</code>.
         </p>
-        <p class="src">Check it yourself: run the app, open PowerShell and run <code>netstat -ano | findstr 3574</code> &mdash; you will see the three loopback listeners and nothing else.</p>
       </article>
 
       <article class="proof-card">
-        <span class="letter">C &middot; Files</span>
-        <h2>It writes to its own folder, and to files you choose.</h2>
-        <p>Everything the app writes on its own lives under <code>%APPDATA%\Cadence Animator</code>:</p>
-        <ul>
-          <li><code>settings.json</code> &mdash; your theme, panel sizes, preferences</li>
-          <li><code>debug.log</code> &mdash; the app&rsquo;s own log, for bug reports</li>
-          <li><code>autosaves\</code> &mdash; your projects, ten rolling generations each</li>
-          <li><code>cache\mesh</code>, <code>cache\tex</code> &mdash; Roblox assets already fetched</li>
-          <li><code>vfx-studio-autosave.cfx</code>, <code>audio\</code> and your saved presets</li>
-        </ul>
-        <p>Anything else &mdash; a <code>.cadence</code> project, a Luau export, an image &mdash; goes through a save dialog you opened. The installer puts the program under your user profile (<code>%LOCALAPPDATA%\Programs\Cadence Animator</code> by default; it asks) and needs no administrator rights.</p>
-        <p class="src">Source: <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (<code>userData</code>, <code>autosaveDir</code>, <code>settingsPath</code>) <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/lib/robloxAssets.js">src/lib/robloxAssets.js</a> (<code>cacheDir</code>)</p>
+        <span class="letter">B &middot; Files</span>
+        <h2>It reads and writes only what you choose.</h2>
+        <p>The app keeps its own things under <code>%APPDATA%\Cadence Animator</code>: settings, your saved projects, a log, and Roblox assets already fetched.</p>
+        <p>Anything else &mdash; opening a project, a model or a sound, exporting a script &mdash; works only on a file or folder <strong>you</strong> picked in a dialog or dropped on the window. It never writes a program file (<code>.exe</code>, <code>.cmd</code>, a shortcut&hellip;), never into Startup, Windows or Program Files, and never into another program&rsquo;s settings. A project someone sends you cannot make the app read or write anything else.</p>
+        <p>The installer puts the program under your user profile and needs no administrator rights.</p>
       </article>
 
       <article class="proof-card">
-        <span class="letter">C&prime; &middot; The Studio plugin</span>
-        <h2>One Lua file you can read before you install it.</h2>
-        <p><code>CadenceBridge.lua</code> is the whole plugin. Cadence copies it into <code>%LOCALAPPDATA%\Roblox\Plugins</code> when you click the <em>Studio offline</em> chip &mdash; never on its own &mdash; and Studio only lets it make requests once you turn on <em>Allow HTTP Requests</em> for that place. Every request it makes goes to <code>http://127.0.0.1:35747</code>, which is the app on the same machine.</p>
-        <p>It runs inside Studio&rsquo;s plugin sandbox, so it can read and write the place you have open (that is how rigs come in and animations go back) and nothing outside Studio.</p>
-        <p class="src">Source: <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/plugin/CadenceBridge.lua">plugin/CadenceBridge.lua</a> (<code>BASE_URL</code>) <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/src/main.js">src/main.js</a> (the plugin install handler)</p>
+        <span class="letter">C &middot; The Studio plugin</span>
+        <h2>One Lua file, installed only when you ask.</h2>
+        <p><code>CadenceBridge.lua</code> is the whole plugin. Cadence copies it into <code>%LOCALAPPDATA%\Roblox\Plugins</code> when you click the <em>Studio offline</em> chip &mdash; never on its own &mdash; and Studio only lets it make requests once you turn on <em>Allow HTTP Requests</em>. Every request it makes goes to <code>127.0.0.1:35747</code>, the app on the same machine.</p>
+        <p>The scripts Cadence exports for your game (effects, cutscenes, camera and property animation) are written so that nothing in a project &mdash; a name, a number &mdash; can turn into code inside them.</p>
       </article>
 
       <article class="proof-card wide">
-        <span class="letter">D &middot; No remote code</span>
-        <h2>The interface can only run its own scripts.</h2>
-        <p>Every window &mdash; the animator, VFX Studio and the phone companion &mdash; declares this Content-Security-Policy in its first lines:</p>
-        <pre><code>default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:;
-font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none';</code></pre>
-        <p><code>script-src 'self'</code> means no inline script and no script from any server, ever: the browser engine refuses it before it runs. Marker Luau and expressions you type are stored as text and evaluated by a small deterministic interpreter of their own, never by <code>eval</code> &mdash; the same policy blocks that too.</p>
-        <p class="src">Source: <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/renderer/index.html">renderer/index.html</a> (line 5) <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/renderer-vfx/index.html">renderer-vfx/index.html</a> <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/renderer-mobile/index.html">renderer-mobile/index.html</a> <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/blob/main/renderer/js/expr.js">renderer/js/expr.js</a></p>
+        <span class="letter">D &middot; Locked doors</span>
+        <h2>Web pages, strangers and shared projects cannot get in.</h2>
+        <ul>
+          <li><strong>Web pages</strong> you visit cannot talk to Cadence: its local doors refuse anything a browser sends, including tricks that point a web address at your own machine.</li>
+          <li><strong>Live sessions</strong> need your link <em>and</em> your 8-letter code. A wrong code gets one try per connection, so guessing does not work; as the host you can make the session watch-only and remove anyone, which changes the code.</li>
+          <li><strong>The interface</strong> can only run its own scripts: no inline script, no script from any server, no frames, no pop-up windows, no navigating away.</li>
+          <li><strong>The program</strong> checks its own files when it starts and refuses to run if they were changed, and it ignores developer switches.</li>
+        </ul>
+        <p class="small muted">Cadence was attacked on purpose, in two rounds, by people told to break it every way they could; everything they found was fixed before 1.0 shipped.</p>
       </article>
 
       <article class="proof-card wide" id="verify-card">
@@ -164,17 +137,17 @@ font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'n
         <p>These are the published SHA-256 hashes of the current builds. The same numbers are on <a href="index.html#download">the download page</a> and on the GitHub release.</p>
         <div class="grid grid-2" style="margin-bottom:16px">
           <div class="panel" style="padding:18px 20px">
-            <b style="color:var(--text-0)">Installer</b> &middot; <code data-file="installer">Cadence-Animator-Setup-0.14.0.exe</code> &middot; <span data-size-installer>97.4 MB</span>
+            <b style="color:var(--text-0)">Installer</b> &middot; <code data-file="installer">Cadence-Animator-Setup-1.0.0.exe</code> &middot; <span data-size-installer>82.3 MB</span>
             <details class="hash" data-build="installer" open>
               <summary>Verify this file (SHA-256)</summary>
-              <code>af55d25c4aa7b8706038ca9800f45f5b4cb819228c7aa5d326b1394426ff685f</code>
+              <code>553ae88812bb7d5a10e13b1c9094513d8b1efc5f58ff6cf93d59ff8d92ffb4a6</code>
             </details>
           </div>
           <div class="panel" style="padding:18px 20px">
-            <b style="color:var(--text-0)">Portable</b> &middot; <code data-file="portable">Cadence-Animator-0.14.0.exe</code> &middot; <span data-size-portable>97.2 MB</span>
+            <b style="color:var(--text-0)">Portable</b> &middot; <code data-file="portable">Cadence-Animator-1.0.0.exe</code> &middot; <span data-size-portable>82.0 MB</span>
             <details class="hash" data-build="portable" open>
               <summary>Verify this file (SHA-256)</summary>
-              <code>7673261670da237294a750ed96b6c9d9af4df815bbed6c8234213a1f6cf0099b</code>
+              <code>a6041eda5c528f1b26aee14580a38c0bbf450854fbd63162f86f886026743765</code>
             </details>
           </div>
         </div>
@@ -182,13 +155,13 @@ font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'n
         <div class="verify" id="verify">
           <label class="dropzone" id="dropzone" for="verifyFile">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-            <b>Drag your downloaded <span data-file="installer">Cadence-Animator-Setup-0.14.0.exe</span> here, or click to choose it</b>
+            <b>Drag your downloaded <span data-file="installer">Cadence-Animator-Setup-1.0.0.exe</span> here, or click to choose it</b>
             <small>SHA-256 is computed locally with WebCrypto and compared with the hashes above. This page has no server to send your file to; you can pull the network cable first and it works the same.</small>
             <input type="file" id="verifyFile" accept=".exe,application/octet-stream">
           </label>
           <div class="note verify-result" id="verifyResult" aria-live="polite"></div>
           <p class="small muted">Prefer the command line? In PowerShell, in your Downloads folder:</p>
-          <pre><code>Get-FileHash .\<span data-file="installer">Cadence-Animator-Setup-0.14.0.exe</span> -Algorithm SHA256</code></pre>
+          <pre><code>Get-FileHash .\<span data-file="installer">Cadence-Animator-Setup-1.0.0.exe</span> -Algorithm SHA256</code></pre>
           <p class="small muted">The 64 hex characters it prints must equal the installer hash above, letter for letter (case does not matter). If they differ, do not run the file: delete it and download again from this site.</p>
         </div>
       </article>
@@ -196,20 +169,19 @@ font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'n
       <article class="proof-card">
         <span class="letter">F &middot; VirusTotal</span>
         <h2>Look the file up by its hash.</h2>
-        <p>These links open VirusTotal&rsquo;s report for each build&rsquo;s exact SHA-256 &mdash; the same hash you just verified. They resolve to an analysis once someone, anyone, has submitted that file; if nobody has yet, VirusTotal offers to scan your copy, which takes a minute.</p>
+        <p>These links open VirusTotal&rsquo;s report for each build&rsquo;s exact SHA-256. If nobody has submitted that file yet, VirusTotal offers to scan your copy, which takes a minute.</p>
         <ul>
-          <li><a href="https://www.virustotal.com/gui/file/af55d25c4aa7b8706038ca9800f45f5b4cb819228c7aa5d326b1394426ff685f" data-vt="installer">Installer on VirusTotal</a></li>
-          <li><a href="https://www.virustotal.com/gui/file/7673261670da237294a750ed96b6c9d9af4df815bbed6c8234213a1f6cf0099b" data-vt="portable">Portable build on VirusTotal</a></li>
+          <li><a href="https://www.virustotal.com/gui/file/553ae88812bb7d5a10e13b1c9094513d8b1efc5f58ff6cf93d59ff8d92ffb4a6" data-vt="installer">Installer on VirusTotal</a></li>
+          <li><a href="https://www.virustotal.com/gui/file/a6041eda5c528f1b26aee14580a38c0bbf450854fbd63162f86f886026743765" data-vt="portable">Portable build on VirusTotal</a></li>
         </ul>
-        <p class="src">An unsigned Electron app can pick up a heuristic flag from one scanner among seventy; that is what &ldquo;unsigned&rdquo; costs. The source above is how to settle it, and <a href="pricing.html">signing is what the paid plans will pay for</a>.</p>
+        <p class="src">An unsigned Electron app can pick up a heuristic flag from one scanner among seventy; that is what &ldquo;unsigned&rdquo; costs.</p>
       </article>
 
       <article class="proof-card">
         <span class="letter">G &middot; Report a concern</span>
-        <h2>Found something? Say so where everyone can see it.</h2>
-        <p>Security concerns go to the public issue tracker, where the fix and the discussion are visible to every user. If you would rather not post details publicly, open an issue saying only that, and a private channel will be arranged from there.</p>
-        <p>Also useful: the app&rsquo;s own log at <code>%APPDATA%\Cadence Animator\debug.log</code>, which records every network request it makes.</p>
-        <p class="src"><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/issues">github.com/alycoulibal2-sketch/Cadence-Animator/issues</a></p>
+        <h2>Found something? Tell us.</h2>
+        <p>Security concerns go to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a>. Say what you saw and how to make it happen again; you get an answer, and the fix goes into the next version.</p>
+        <p>Also useful: the app&rsquo;s own log at <code>%APPDATA%\Cadence Animator\debug.log</code>.</p>
       </article>
 
       <article class="proof-card wide">
@@ -218,16 +190,15 @@ font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'n
         <p>
           The first time you run a new release, SmartScreen shows a blue panel: <em>Microsoft Defender
           SmartScreen prevented an unrecognized app from starting.</em> It appears because the file is not
-          code-signed &mdash; Windows cannot name a publisher, so it says <em>Unknown publisher</em>. It has
+          code-signed yet &mdash; Windows cannot name a publisher, so it says <em>Unknown publisher</em>. It has
           not found anything in the file; Defender still scans it like any other download. Click
           <em>More info</em>, check the app name matches your file, then <em>Run anyway</em>.
           <a href="index.html#smartscreen">A rendering of the dialog</a> is on the download page.
         </p>
         <p>
-          A code-signing certificate costs about $150&ndash;300 a year for a project like this. The paid
-          plans will fund it once they open; when releases are signed the warning goes away for everyone,
-          free build included. Windows&nbsp;11&rsquo;s optional <em>Smart App Control</em> blocks unsigned apps outright
-          rather than warning; if you have it on, signing is the only fix.
+          A code-signing certificate costs about $220&ndash;440 a year. Sales will pay for one; once releases
+          are signed the warning goes away for everyone. Windows&nbsp;11&rsquo;s optional <em>Smart App Control</em>
+          blocks unsigned apps outright rather than warning; if you have it on, signing is the only fix.
         </p>
       </article>
     </div>
@@ -246,15 +217,13 @@ font-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'n
         <ul>
           <li><a href="index.html#features">Animator</a></li>
           <li><a href="index.html#vfx">VFX</a></li>
-          <li><a href="learn.html">Learn</a></li>
           <li><a href="docs.html">Docs</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="parents.html">Parent FAQ</a></li>
           <li><a href="safety.html" aria-current="page">Safety</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="account.html">Your licence key</a></li>
-          <li><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator">Source code (MIT)</a></li>
+          <li><a href="account.html">Your account</a></li>
         </ul>
       </nav>
     </div>

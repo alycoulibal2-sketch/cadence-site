@@ -1905,3 +1905,10 @@ thead .col-us { color: var(--accent-text); }
   .nav, .progress, .cmdk, .footer, .toast { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------------------------------------------------------------- Studio: how many accounts (1.0.0) */
+.seats { display: flex; align-items: center; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
+.seats-label { font-size: 13px; color: var(--text-2, inherit); margin-right: 2px; }
+.seats b { min-width: 2ch; text-align: center; font-size: 18px; }
+.seats .btn { min-width: 34px; justify-content: center; }
+.seats-total { margin-left: auto; font-size: 13px; font-weight: 600; }

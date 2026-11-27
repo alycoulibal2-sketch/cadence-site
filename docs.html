@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Documentation — Cadence by Corvexsa</title>
-<meta name="description" content="How to install Cadence Animator, connect Roblox Studio, animate your first rig, export a KeyframeSequence, set up the MCP server for Claude, enter a Pro key, and every keyboard shortcut.">
+<meta name="description" content="How to install Cadence Animator 1.0, start the free week, connect Roblox Studio, animate key by key, build effects, add physics, animate with friends, export to Studio, and every keyboard shortcut.">
 <meta name="theme-color" content="#0a0a0e">
 <link rel="canonical" href="https://cadence.corvexsa.com/docs.html">
 <meta property="og:type" content="article">
@@ -39,7 +39,6 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#features">Animator</a></li>
         <li><a href="index.html#vfx">VFX</a></li>
-        <li><a href="learn.html">Learn</a></li>
         <li><a href="docs.html" aria-current="page">Docs</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="parents.html">For parents</a></li>
@@ -72,7 +71,7 @@
     <h1>Everything, in the order you need it.</h1>
     <p class="lede">
       Install, connect Roblox Studio, animate a rig, export it, and — if you want — hand the whole
-      thing to Claude. Written against Cadence <span data-version>0.14.0</span>.
+      thing to Claude. Written against Cadence <span data-version>1.0.0</span>.
     </p>
   </div>
 
@@ -91,11 +90,21 @@
       <ul>
         <li><a href="#rigs">Getting rigs in</a></li>
         <li><a href="#posing">Posing &amp; keyframes</a></li>
-        <li><a href="#ik">Inverse kinematics</a></li>
+        <li><a href="#ik">IK, FK &amp; pivots</a></li>
+        <li><a href="#layers">Layers</a></li>
         <li><a href="#easing">Easing &amp; curves</a></li>
         <li><a href="#timeline">Timeline tools</a></li>
         <li><a href="#properties">Properties &amp; events</a></li>
         <li><a href="#export">Exporting</a></li>
+      </ul>
+
+      <p class="toc-label">New in 1.0</p>
+      <ul>
+        <li><a href="#effects">Effects from Roblox pieces</a></li>
+        <li><a href="#physics">Physics</a></li>
+        <li><a href="#together">Animate together</a></li>
+        <li><a href="#cutscenes">Cutscenes</a></li>
+        <li><a href="#reference">Sound, video &amp; pictures</a></li>
       </ul>
 
       <p class="toc-label">Effects</p>
@@ -109,18 +118,14 @@
       <ul>
         <li><a href="#mcp">Claude &amp; MCP</a></li>
         <li><a href="#mobile">Phone companion</a></li>
-        <li><a href="#shortcuts">Shortcuts</a></li>
+        <li><a href="#shortcuts">Keyboard shortcuts</a></li>
       </ul>
 
-      <p class="toc-label">Pro</p>
+      <p class="toc-label">Reference</p>
       <ul>
-        <li><a href="#pro">Plans and your licence key</a></li>
-      </ul>
-
-      <p class="toc-label">Keeping it running</p>
-      <ul>
-        <li><a href="#autosave">Autosave</a></li>
+        <li><a href="#autosave">Saving</a></li>
         <li><a href="#updating">Updating</a></li>
+        <li><a href="#pro">Plans &amp; your account</a></li>
         <li><a href="#troubleshooting">Troubleshooting</a></li>
       </ul>
     </aside>
@@ -131,32 +136,30 @@
         <h2>Install</h2>
         <p>
           Download the installer from the <a href="index.html#download">download section</a> and run
-          it. It installs into your user folder — no administrator rights needed — and lets you
+          it. It installs into your user folder &mdash; no administrator rights needed &mdash; and lets you
           choose the location, with Start-menu and desktop shortcuts.
         </p>
         <div class="note note-warn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Zm0 6v6m0 3h.01"/></svg>
-          <span><strong>SmartScreen will probably warn you.</strong> The builds are not code-signed,
+          <span><strong>SmartScreen will probably warn you.</strong> The builds are not code-signed yet,
           so Windows shows <em>&ldquo;Windows protected your PC&rdquo;</em> for a release it has not
           seen before. Click <em>More info</em>, then <em>Run anyway</em>. If you would rather verify
           first, <a href="safety.html#verify">the safety page hashes your download in the browser</a>
           and explains <a href="index.html#smartscreen">why the warning appears</a>.</span>
         </div>
         <p>
-          There is also a <strong>portable</strong> build — a single <code>.exe</code> that installs
+          There is also a <strong>portable</strong> build &mdash; a single <code>.exe</code> that installs
           nothing. It runs identically, but the in-app updater cannot replace a portable executable,
           so updates mean downloading again.
         </p>
-
-        <h3>From source</h3>
-        <p>Installing from GitHub with npm also registers the MCP server with the Claude CLI:</p>
-        <pre><code>npm install -g github:alycoulibal2-sketch/Cadence-Animator
-cadence-animator</code></pre>
-        <p>Or clone and run it in place:</p>
-        <pre><code>git clone https://github.com/alycoulibal2-sketch/Cadence-Animator
-cd Cadence-Animator
-npm install
-npm start</code></pre>
+        <h3>The free week</h3>
+        <p>
+          The first time Cadence opens, it asks you to <strong>sign in with Google</strong>. That starts
+          your free week: 7 days with everything in the app, no card. When the week is over, Cadence asks
+          you to buy it (<strong>$8, once</strong>) or to take Pro or Studio, which include the app. Your
+          projects stay on your PC the whole time and open again the moment you do.
+          <a href="pricing.html">See the prices.</a>
+        </p>
       </section>
 
       <section id="requirements">
@@ -164,16 +167,16 @@ npm start</code></pre>
         <div class="panel">
           <dl class="kv">
             <div><dt>Operating system</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-            <div><dt>Graphics</dt><dd>Anything that runs WebGL 2 — the viewport is three.js</dd></div>
+            <div><dt>Graphics</dt><dd>Anything that runs WebGL 2 &mdash; the viewport is three.js</dd></div>
             <div><dt>Disk</dt><dd>About 350&nbsp;MB installed, plus projects and a mesh cache</dd></div>
             <div><dt>Roblox Studio</dt><dd>Optional, but needed to import your own rigs and to publish</dd></div>
-            <div><dt>Internet</dt><dd>Only for Roblox assets, avatar lookups and update checks</dd></div>
-            <div><dt>Account</dt><dd>None. No sign-in, no personal data</dd></div>
+            <div><dt>Internet</dt><dd>To start the free week and to buy; then for Roblox assets, update checks and live sessions. Animating works offline</dd></div>
+            <div><dt>Account</dt><dd>A Google account, to start the free week and to keep your purchase on any PC</dd></div>
           </dl>
         </div>
         <p style="margin-top:18px">
-          macOS and Linux builds do not exist today. Nothing in the app is inherently Windows-only —
-          it is Electron — but no other platform has been built or tested, so no claim is made about
+          macOS and Linux builds do not exist today. Nothing in the app is inherently Windows-only &mdash;
+          it is Electron &mdash; but no other platform has been built or tested, so no claim is made about
           them.
         </p>
       </section>
@@ -213,27 +216,27 @@ npm start</code></pre>
 
       <section id="first-animation">
         <h2>Your first animation</h2>
-        <p>You do not need Studio for this. Nothing to set up, no project to create.</p>
+        <p>You do not need Studio for this. Cadence animates the way Moon Animator does: key by key, on a timeline.</p>
         <ol>
           <li><strong>Add a rig.</strong> Press <kbd>Ctrl</kbd><kbd>K</kbd> and type <em>R15</em>, or
             use <strong>+ Add</strong> in the title bar. R6, R15, Rthro and Rthro Slender are built
             in.</li>
-          <li><strong>Turn on auto-key</strong> with <kbd>A</kbd>. Now every part you move records a
-            keyframe at the playhead, instead of you having to remember to key it.</li>
-          <li><strong>Pose it.</strong> Click a joint handle, then <kbd>E</kbd> to rotate or
-            <kbd>W</kbd> to move. Hold <kbd>Shift</kbd> while dragging to snap to the rotation
-            grid.</li>
-          <li><strong>Move the playhead</strong> forward — drag it, or step with <kbd>&rarr;</kbd> —
+          <li><strong>Pose it.</strong> Grab a hand, a foot, the head or the hips and drag: that part moves,
+            and with <kbd>T</kbd> (IK) the joints above it follow. Drag the root to move the whole body.
+            <kbd>R</kbd> rotates a part, <kbd>V</kbd> moves it.</li>
+          <li><strong>Auto-key is on</strong> (<kbd>U</kbd> turns it off and on): every change is a key at the
+            playhead. <kbd>I</kbd> keys the whole pose at once.</li>
+          <li><strong>Move the playhead</strong> forward &mdash; drag it, or step with <kbd>&rarr;</kbd> &mdash;
             and pose again. That is the whole loop.</li>
           <li><strong>Watch it.</strong> <kbd>Space</kbd> plays, <kbd>Tab</kbd> toggles looping. Press
-            <kbd>N</kbd> for onion skinning to see the frames around the current one.</li>
-          <li><strong>Polish the timing.</strong> Click <strong>Curves</strong> in the transport bar
-            and drag the bezier handles, or select keyframes and pick an easing style.</li>
+            <kbd>N</kbd> for onion skinning, and select a hand or a foot to see its <strong>Path</strong>.</li>
+          <li><strong>Polish the timing.</strong> Drag keys on the timeline, open <strong>Curves</strong>
+            and drag the bezier handles, or pick an easing style for the selected keys.</li>
         </ol>
         <div class="note">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1" stroke-linecap="round"/></svg>
-          <span>You never have to save — see <a href="#autosave">autosave</a>.
-          <kbd>Ctrl</kbd><kbd>S</kbd> exists anyway if you want the reassurance.</span>
+          <span><strong>Save your work:</strong> <kbd>Ctrl</kbd><kbd>S</kbd>. Cadence does not autosave, and it
+          asks before closing a project with unsaved changes. See <a href="#autosave">saving</a>.</span>
         </div>
       </section>
 
@@ -269,7 +272,7 @@ npm start</code></pre>
         <h2>Posing and keyframes</h2>
         <h3>The tools</h3>
         <ul>
-          <li><kbd>W</kbd> move, <kbd>E</kbd> rotate, <kbd>R</kbd> cycles between them.</li>
+          <li><kbd>V</kbd> move, <kbd>R</kbd> rotate, <kbd>T</kbd> IK (drag a hand or a foot and the limb follows).</li>
           <li><strong>Trackball</strong> for free rotation without picking an axis first.</li>
           <li><strong>Scale</strong> resizes the whole rig proportionally — one uniform factor from
             any handle, the way Studio's Model scale behaves.</li>
@@ -278,9 +281,11 @@ npm start</code></pre>
         </ul>
         <h3>Keying</h3>
         <p>
-          <kbd>A</kbd> toggles auto-key, which is how most people work. Otherwise <kbd>S</kbd> keys
+          <kbd>U</kbd> toggles auto-key, which is on when you start. Otherwise <kbd>I</kbd> keys
           the current pose, <kbd>Numpad +</kbd> keys just the selected track, and <kbd>G</kbd> keys
-          the rest pose on the selected track. Double-clicking a part in the viewport keys that part.
+          the rest pose on the selected track. Prefer Eclipse Animator&rsquo;s keys? Run
+          <em>Keys: Eclipse style</em> from the command palette (<kbd>V</kbd> keys the pose, <kbd>X</kbd>
+          deletes, <kbd>G</kbd> moves, <kbd>J</kbd> stretches, <kbd>Ctrl</kbd><kbd>B</kbd> looks through the camera).
         </p>
         <h3>World-space tracks</h3>
         <p>
@@ -295,7 +300,7 @@ npm start</code></pre>
       </section>
 
       <section id="ik">
-        <h2>Inverse kinematics</h2>
+        <h2>IK, FK and pivots</h2>
         <p>
           Press <kbd>T</kbd>. Dragging the translate gizmo now moves a <em>target</em> that the limb
           chases, rather than the part itself — grab a hand and the elbow and shoulder follow.
@@ -309,6 +314,31 @@ npm start</code></pre>
           <li>Results land in the normal auto-key and undo pipeline — nothing about an IK pose is
             special once it is keyed.</li>
         </ul>
+              <h3>IK or FK, per limb</h3>
+        <p>
+          Each arm and leg can be switched to <strong>FK</strong> in the Inspector: then dragging a part rotates
+          only that joint, the way you would pose it by hand. Switch back to IK at any time; the keys are the same.
+        </p>
+        <h3>Pivots</h3>
+        <p>
+          Move a joint&rsquo;s pivot in the Inspector to turn a part around a different point (a sword around its
+          grip, a door around its hinge). Both sides of the joint move together, so nothing jumps.
+        </p>
+        <h3>Held by (it can change)</h3>
+        <p>
+          A prop can be held by a different hand at different moments: a sword passed from the right hand to the
+          left, a ball caught and thrown. Set <em>Held by</em> on a frame and it changes there.
+        </p>
+</section>
+
+      <section id="layers">
+        <h2>Layers</h2>
+        <p>
+          Put a change on its own <strong>layer</strong> on top of the animation: a tired slump over a walk, a
+          stronger arm swing, a head turn. Each layer has its own keys, can be turned down with its weight or off,
+          and can be merged down when you are happy with it. The <strong>Layers</strong> menu on the timeline holds
+          them. Exports bake every layer into the result.
+        </p>
       </section>
 
       <section id="easing">
@@ -427,6 +457,77 @@ npm start</code></pre>
           <code>KeyframeSequence</code> file, from a published Roblox animation ID, or from a rig's
           existing <code>AnimSaves</code> folder — which is how you bring Moon Animator work in.
         </p>
+      </section>
+
+      <section id="effects">
+        <h2>Effects from Roblox&rsquo;s own pieces</h2>
+        <p>
+          <strong>+ Effect</strong> on the timeline starts an effect from a piece: Particles, Beam, Trail, Part,
+          Light, Highlight, Camera shake or Screen flash. Put it on any part of anything (a hand, a sword, the
+          ground), add more pieces, and every Roblox property is there to set and to key over time. Use the built-in
+          pictures, import your own, or draw one. There are no ready-made effects: you build exactly the one you
+          want.
+        </p>
+        <p>
+          Effects play in the view with the animation, and export as a ModuleScript that plays on the animation&rsquo;s
+          events in your game (<em>Export &rarr; Animation and effects</em>).
+        </p>
+      </section>
+
+      <section id="physics">
+        <h2>Physics</h2>
+        <p>
+          The <strong>Physics</strong> panel works out motion for you and writes it as keys, so you can still change
+          every frame by hand afterwards:
+        </p>
+        <ul>
+          <li><strong>Ragdoll</strong> &mdash; the body falls from the frame you choose, pushed from a direction you
+            choose.</li>
+          <li><strong>Springy parts</strong> &mdash; hair, a tail, a cape or a belly lags behind and settles.</li>
+          <li><strong>Fall</strong> &mdash; a thing drops and bounces on the ground.</li>
+        </ul>
+        <p>Nothing runs live: what physics made is ordinary keys, undone with one <kbd>Ctrl</kbd><kbd>Z</kbd>.</p>
+      </section>
+
+      <section id="together">
+        <h2>Animate together</h2>
+        <p>
+          <strong>Together</strong> (top bar) starts a live session from your PC: Cadence shows a link and an
+          8-letter code to send to a friend. They press <em>Join</em>, type both, and get your project; every key,
+          character or event either of you changes appears on the other&rsquo;s screen.
+        </p>
+        <ul>
+          <li>Only people with the link <em>and</em> the code get in. There is no chat.</li>
+          <li>As the host you can make the session <strong>watch only</strong>, and <strong>remove</strong> someone
+            (the session then gets a new code, so they cannot come back).</li>
+          <li>The link stops working the moment you end the session. Your PC is the server; nothing else on it is
+            reachable through the link.</li>
+        </ul>
+      </section>
+
+      <section id="cutscenes">
+        <h2>Cutscenes</h2>
+        <p>
+          <em>Export a cutscene</em> (command palette) writes <strong>one Roblox ModuleScript</strong> for the whole
+          scene: every character&rsquo;s joints frame by frame, the camera (with what it aims at or rides on), the
+          effects and the sounds. In your game:
+        </p>
+        <pre><code>local Cutscene = require(ReplicatedStorage.MySceneCutscene)
+Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
+        <p>There is no animation to upload first: the script moves the joints itself.</p>
+      </section>
+
+      <section id="reference">
+        <h2>Sound, video and pictures</h2>
+        <ul>
+          <li><strong>Sounds</strong> on a frame play in Cadence and are written into the export as
+            <code>CadenceSound</code> events.</li>
+          <li><strong>Reference video</strong> plays behind the view in time with the timeline, to animate over real
+            footage.</li>
+          <li><strong>A picture or a GIF</strong> can be the background.</li>
+          <li><strong>Draw</strong> (<kbd>O</kbd>) sketches the pose you are going for right in the view.</li>
+          <li><strong>Your library</strong> keeps poses, animations and effects to use again in any project.</li>
+        </ul>
       </section>
 
       <section id="vfx-guide">
@@ -713,9 +814,8 @@ npm start</code></pre>
       <section id="mcp">
         <h2>Claude and MCP</h2>
         <p>
-          Cadence ships a Model Context Protocol server exposing <strong>207 tools</strong> — 141 for
-          the animator, including the animation-intelligence layer that 0.14.0 added, 30 for VFX Studio
-          and 36 for the procedural engine. Claude can add rigs, set
+          Cadence ships a Model Context Protocol server with <strong>more than 200 tools</strong> for the
+          animator, VFX Studio and the procedural engine. Claude can add rigs, set
           exact keyframe values, solve IK, edit curves, build effects, run the quality checker and
           export to Studio.
         </p>
@@ -733,8 +833,10 @@ npm start</code></pre>
           If you installed the packaged app: click <strong>&#10024; Claude Control</strong> in the
           title bar. Cadence registers itself with the Claude CLI, pointing at its own executable.
         </p>
-        <p>If you installed from npm, registration already happened. To do it by hand:</p>
-        <pre><code>claude mcp add cadence-animator -- node &lt;install-path&gt;/mcp-server/index.js</code></pre>
+        <p>
+          Only programs on your own PC can reach it: a web page cannot (Cadence refuses any request a browser
+          makes), and while the app is locked it answers questions but changes nothing.
+        </p>
         <p>
           The MCP server holds no state of its own. Every call is an HTTP request to
           <code>127.0.0.1:35748</code> on the running app — which is why <strong>Cadence has to be
@@ -777,15 +879,36 @@ npm start</code></pre>
         <p>
           Cadence matches Moon Animator 2's keybinds deliberately, so muscle memory carries over.
           Press <kbd>?</kbd> in the app for this same sheet, or <kbd>Ctrl</kbd><kbd>K</kbd> for the
-          command palette — which has all 117 commands, including the ones with no shortcut.
+          command palette — which has all 149 commands, including the ones with no shortcut.
         </p>
 
         <div class="keys-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg>
-          <input id="keysFilter" type="search" placeholder="Filter 63 shortcuts…" aria-label="Filter keyboard shortcuts" autocomplete="off">
+          <input id="keysFilter" type="search" placeholder="Filter 71 shortcuts…" aria-label="Filter keyboard shortcuts" autocomplete="off">
         </div>
 
         <!-- SHORTCUTS:BEGIN — generated by site/tools/gen-shortcuts.js, do not hand-edit -->
+        <div class="keys-group">
+          <h3>Pose</h3>
+          <div class="keys-list">
+            <div><span>Hold a part still while I pose the rest (this pose only) <span class="muted">— the part stays put while you move the rest of the body (P again lets go)</span></span><span class="kbds"><kbd>P</kbd></span></div>
+          </div>
+        </div>
+
+        <div class="keys-group">
+          <h3>Camera</h3>
+          <div class="keys-list">
+            <div><span>Look around <span class="muted">— hold the right button and drag</span></span><span class="kbds"><kbd>Right mouse</kbd></span></div>
+            <div><span>Fly forward, left, back, right <span class="muted">— with the mouse over the view</span></span><span class="kbds"><kbd>W A S D</kbd></span></div>
+            <div><span>Fly down / up</span><span class="kbds"><kbd>Q</kbd><span class="muted" style="font-size:0.78rem"> or </span><kbd>E</kbd></span></div>
+            <div><span>Fly slowly <span class="muted">— held with W A S D Q E</span></span><span class="kbds"><kbd>Shift</kbd></span></div>
+            <div><span>Go toward what is under the mouse</span><span class="kbds"><kbd>Wheel</kbd></span></div>
+            <div><span>Slide the view <span class="muted">— or Shift + right mouse</span></span><span class="kbds"><kbd>Middle mouse</kbd></span></div>
+            <div><span>Turn around what is selected <span class="muted">— also , and .</span></span><span class="kbds"><kbd>Alt + right mouse</kbd></span></div>
+            <div><span>Go to what is selected <span class="muted">— with nothing selected: the whole scene</span></span><span class="kbds"><kbd>F</kbd></span></div>
+          </div>
+        </div>
+
         <div class="keys-group">
           <h3>Playback</h3>
           <div class="keys-list">
@@ -805,18 +928,16 @@ npm start</code></pre>
         <div class="keys-group">
           <h3>Animating</h3>
           <div class="keys-list">
-            <div><span>Add keyframe (key current pose)</span><span class="kbds"><kbd>S</kbd></span></div>
+            <div><span>Add keyframe (key current pose)</span><span class="kbds"><kbd>I</kbd></span></div>
             <div><span>Key selected track only</span><span class="kbds"><kbd>Numpad +</kbd></span></div>
             <div><span>Key rest pose on selected track</span><span class="kbds"><kbd>G</kbd></span></div>
-            <div><span>Toggle auto-key <span class="muted">— record keys automatically when you move parts</span></span><span class="kbds"><kbd>A</kbd></span></div>
-            <div><span>Cycle tool (move / rotate)</span><span class="kbds"><kbd>R</kbd></span></div>
-            <div><span>Move tool</span><span class="kbds"><kbd>W</kbd></span></div>
-            <div><span>Rotate tool</span><span class="kbds"><kbd>E</kbd></span></div>
-            <div><span>IK tool <span class="muted">— drag a hand/foot and the joints up the chain follow automatically</span></span><span class="kbds"><kbd>T</kbd></span></div>
+            <div><span>Toggle auto-key <span class="muted">— record keys automatically when you move parts</span></span><span class="kbds"><kbd>U</kbd></span></div>
+            <div><span>Move tool</span><span class="kbds"><kbd>V</kbd></span></div>
+            <div><span>Rotate tool</span><span class="kbds"><kbd>R</kbd></span></div>
+            <div><span>Pose tool (IK) <span class="muted">— drag a hand, a foot or the hips and the rest of the body follows</span></span><span class="kbds"><kbd>T</kbd></span></div>
             <div><span>Toggle local / world space</span><span class="kbds"><kbd>Y</kbd></span></div>
             <div><span>Toggle rotation grid snap <span class="muted">— or just hold Shift while dragging to snap on demand</span></span><span class="kbds"><kbd>C</kbd></span></div>
             <div><span>Edit selected keyframes… <span class="muted">— set values and easing on every selected keyframe at once</span></span><span class="kbds"><kbd>Numpad 7</kbd></span></div>
-            <div><span>Focus selected part</span><span class="kbds"><kbd>F</kbd></span></div>
             <div><span>Fit animation length to last keyframe</span><span class="kbds"><kbd>Shift</kbd><kbd>F</kbd></span></div>
             <div><span>Select all keyframes</span><span class="kbds"><kbd>Alt</kbd><kbd>F</kbd></span></div>
             <div><span>Delete selected keyframes</span><span class="kbds"><kbd>Del</kbd></span></div>
@@ -851,6 +972,7 @@ npm start</code></pre>
           <div class="keys-list">
             <div><span>Apply onion skin</span><span class="kbds"><kbd>N</kbd></span></div>
             <div><span>Toggle onion skin</span><span class="kbds"><kbd>B</kbd></span></div>
+            <div><span>Draw in the view (grease pencil)</span><span class="kbds"><kbd>O</kbd></span></div>
             <div><span>Clear all onion skins</span><span class="kbds"><kbd>Alt</kbd><kbd>B</kbd></span></div>
             <div><span>Toggle joint handles</span><span class="kbds"><kbd>Ctrl</kbd><kbd>B</kbd></span></div>
             <div><span>Small handles</span><span class="kbds"><kbd>Shift</kbd><kbd>B</kbd></span></div>
@@ -886,8 +1008,8 @@ npm start</code></pre>
             <div><span>Animation settings…</span><span class="kbds"><kbd>Numpad 8</kbd></span></div>
             <div><span>New project</span><span class="kbds"><kbd>Ctrl</kbd><kbd>N</kbd></span></div>
             <div><span>Open project…</span><span class="kbds"><kbd>Ctrl</kbd><kbd>O</kbd></span></div>
-            <div><span>Save project</span><span class="kbds"><kbd>Ctrl</kbd><kbd>S</kbd><span class="muted" style="font-size:0.78rem"> or </span><kbd>Numpad 0</kbd></span></div>
-            <div><span>Save project as…</span><span class="kbds"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
+            <div><span>Save project <span class="muted">— asks for a name the first time</span></span><span class="kbds"><kbd>Ctrl</kbd><kbd>S</kbd><span class="muted" style="font-size:0.78rem"> or </span><kbd>Numpad 0</kbd></span></div>
+            <div><span>Save project as… <span class="muted">— a copy under a new name</span></span><span class="kbds"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></span></div>
             <div><span>Save and close</span><span class="kbds"><kbd>Numpad /</kbd></span></div>
             <div><span>Close file</span><span class="kbds"><kbd>Backslash</kbd></span></div>
             <div><span>Hide UI (focus mode)</span><span class="kbds"><kbd>Ctrl</kbd><kbd>H</kbd></span></div>
@@ -909,18 +1031,17 @@ npm start</code></pre>
       </section>
 
       <section id="autosave">
-        <h2>Autosave and recovery</h2>
+        <h2>Saving</h2>
         <p>
-          There is no &ldquo;save before you close or you lose your work&rdquo; in Cadence. Every
-          change is written to disk within about a second, and the last ten generations are kept as
-          rolling backups alongside it. Writes are atomic — a crash mid-write cannot leave a
-          half-written project.
+          Cadence does <strong>not</strong> autosave: a project is written when you save it. <kbd>Ctrl</kbd><kbd>S</kbd>
+          saves (the first time it asks for a name), and every saved project waits for you on the Home screen.
         </p>
         <ul>
-          <li>Reopening the app <strong>resumes the project you were in</strong>, with no dialog.</li>
-          <li><strong>Restore an autosave&hellip;</strong> in the command palette switches to any past
-            project, and can delete one for good if you want it gone.</li>
-          <li>Closing the window waits for the final write to finish before the process exits.</li>
+          <li>Closing a project or the window with unsaved changes asks first: <em>Save</em>, <em>Don&rsquo;t save</em> or
+            <em>Cancel</em>.</li>
+          <li>New, Open, dropping a file or opening one from the Home screen ask the same question before they replace
+            what is open.</li>
+          <li>Saved projects live in <code>%APPDATA%\Cadence Animator</code>, on your PC only.</li>
         </ul>
       </section>
 
@@ -944,41 +1065,34 @@ npm start</code></pre>
       </section>
 
       <section id="pro">
-        <h2>Plans and your licence key</h2>
+        <h2>Plans and your account</h2>
         <p>
-          The animator and VFX Studio are free, forever, under MIT. The paid plans &mdash; Pro and Studio,
-          plus a one-time Founders option for the first 100 &mdash; add the Pro tools: the VFX simulation pack,
-          procedural export, and every new Pro tool as it ships. <a href="pricing.html">See the plans.</a>
+          Your <strong>Google account</strong> is your Cadence account: no licence keys. In Cadence, open
+          <em>Account</em> (top right) and sign in; your purchase follows you to any PC.
         </p>
-        <p>
-          <strong>Bought Pro before the new plans?</strong> You&rsquo;re a Founder: Pro forever, nothing to
-          renew, and your key keeps working. Today a key unlocks the procedural simulation pack (flocking,
-          keep apart, liquid pressure, sub-emission, fire and smoke, clouds, the volume renderer), Roblox
-          export of any procedural effect, and the Pro badge.
-        </p>
-        <h3>Entering a key</h3>
-        <ol>
-          <li>Pro is the same download as Free. Install Cadence, or keep the copy you have.</li>
-          <li>Open the command palette (<kbd>Ctrl</kbd>&nbsp;<kbd>K</kbd>) and run <strong>Cadence Pro: enter your key</strong>;
-            paste the key together with the email you paid with. The features switch on in that copy immediately.</li>
-          <li>The key belongs to the email used at checkout, and works on any PC you use. The app checks
-            it with Cadence&rsquo;s licence server when you enter it and about once a week after, and keeps
-            working offline in between.</li>
-        </ol>
-        <h3>Lost or unsure</h3>
-        <ul>
-          <li><a href="account.html">The account page</a> checks an email and key pair and shows its plan.</li>
-          <li>The key was shown on the thank-you page after checkout; it isn&rsquo;t emailed. Keep the Stripe
-            receipt: it is the proof this key belongs to. Lost the key? Write to <span data-support><a href="mailto:support@corvexsa.com">support@corvexsa.com</a></span>
-            from the purchase email and it is re-sent.</li>
-          <li>Refunds are 14 days, no questions asked.</li>
-        </ul>
-        <div class="note">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-          <span>A key, not a lock. The Pro code lives in the same public repository as everything else;
-          the official build asks for a key before switching it on, and the MIT licence lets you build it
-          yourself without one. Paying is for the built, updated app and to keep the project going.</span>
+        <div class="panel">
+          <dl class="kv">
+            <div><dt>Cadence</dt><dd>$8 once, after a free week. The whole animator.</dd></div>
+            <div><dt>Pro</dt><dd>$10 a month or $100 a year. The app, plus the VFX simulation pack, procedural export and every new Pro tool.</dd></div>
+            <div><dt>Studio</dt><dd>$15 a month or $150 a year for 5 accounts, then $2 a month ($20 a year) for each one more. Everything in Pro.</dd></div>
+          </dl>
         </div>
+        <h3>Studio accounts</h3>
+        <p>
+          The person who pays chooses the team on the <a href="account.html">Account page</a>: type each person&rsquo;s
+          Google email. Each of them then signs in to Cadence with that account. Add or remove accounts on the
+          same page; Stripe adjusts the next bill for the days left.
+        </p>
+        <h3>Offline</h3>
+        <p>
+          Cadence checks your plan when it opens and is online. Without a connection it keeps working for 30 days
+          (60 days for the app bought once), then asks to connect once.
+        </p>
+        <h3>Bought before 1.0?</h3>
+        <p>
+          A Pro, Studio or Founders plan bought before 1.0 still counts, and now includes the app. Sign in with the
+          same Google account. Anything wrong: <a href="mailto:support@corvexsa.com">support@corvexsa.com</a>.
+        </p>
       </section>
 
       <section id="troubleshooting">
@@ -1017,12 +1131,17 @@ npm start</code></pre>
         </p>
         <pre><code>claude mcp list</code></pre>
 
+        <h3>Cadence says it is locked</h3>
+        <p>
+          Your free week is over, or the account you are signed in with has nothing that opens the app. Buy it from
+          the lock screen, or sign in with the account you bought with, then press <em>I paid: check again</em>. Your
+          projects are untouched.
+        </p>
         <h3>Something else is wrong</h3>
         <p>
-          The app writes a log next to its settings, at
-          <code>%APPDATA%\Cadence Animator\debug.log</code>. Launch with <code>--devtools</code> to
-          open developer tools on start. Issues with that log attached are much easier to fix:
-          <a href="https://github.com/alycoulibal2-sketch/Cadence-Animator/issues">report one here</a>.
+          The app writes a log next to its settings, at <code>%APPDATA%\Cadence Animator\debug.log</code>. Write to
+          <a href="mailto:support@corvexsa.com">support@corvexsa.com</a> with that log attached: it makes a problem
+          much easier to fix.
         </p>
       </section>
 
@@ -1044,15 +1163,13 @@ npm start</code></pre>
         <ul>
           <li><a href="index.html#features">Animator</a></li>
           <li><a href="index.html#vfx">VFX</a></li>
-          <li><a href="learn.html">Learn</a></li>
           <li><a href="docs.html" aria-current="page">Docs</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="parents.html">Parent FAQ</a></li>
           <li><a href="safety.html">Safety</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="changelog.html">Changelog</a></li>
-          <li><a href="account.html">Your licence key</a></li>
-          <li><a href="https://github.com/alycoulibal2-sketch/Cadence-Animator">Source code (MIT)</a></li>
+          <li><a href="account.html">Your account</a></li>
         </ul>
       </nav>
     </div>

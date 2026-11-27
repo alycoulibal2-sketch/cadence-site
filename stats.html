@@ -100,7 +100,7 @@
     return Math.floor(s / 3600) + 'h ' + Math.floor(s % 3600 / 60) + 'm';
   }
   function when(t) { return new Date(t * 1000).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
-  var PLAN = { 'pro-yearly': 'Pro, yearly', 'pro-monthly': 'Pro, monthly', 'studio-yearly': 'Studio, yearly', 'studio-monthly': 'Studio, monthly', pro: 'Pro', studio: 'Studio', founders: 'Founders' };
+  var PLAN = { app: 'Cadence, once', 'pro-yearly': 'Pro, yearly', 'pro-monthly': 'Pro, monthly', 'studio-yearly': 'Studio, yearly', 'studio-monthly': 'Studio, monthly', pro: 'Pro', studio: 'Studio', founders: 'Founders' };
 
   // ------------------------------------------------ hover tooltips (any element with data-tip)
   document.addEventListener('mousemove', function (e) {
