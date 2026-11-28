@@ -28,7 +28,7 @@ const PLAN_NAMES = {
 };
 const TIER_NAMES = { free: 'No plan yet', trial: 'The free week', app: 'Cadence', pro: 'Pro', studio: 'Studio', founder: 'Founder · Pro forever' };
 const SEAT_PRICE = { monthly: 2, yearly: 20 };
-const STUDIO_PRICE = { monthly: 15, yearly: 150 };
+const STUDIO_PRICE = { monthly: 5, yearly: 50 };
 
 export const ready = new Promise((resolve) => { const off = onAuthStateChanged(auth, (u) => { off(); resolve(u); }); });
 export const currentUser = () => auth.currentUser;
