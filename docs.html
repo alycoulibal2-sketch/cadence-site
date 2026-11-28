@@ -38,7 +38,7 @@
     <nav class="nav-main" aria-label="Main">
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html#features">Animator</a></li>
-        <li><a href="index.html#vfx">VFX</a></li>
+        <li><a href="index.html#vfx">Effects</a></li>
         <li><a href="docs.html" aria-current="page">Docs</a></li>
         <li><a href="pricing.html">Pricing</a></li>
         <li><a href="parents.html">For parents</a></li>
@@ -100,24 +100,16 @@
 
       <p class="toc-label">New in 1.0</p>
       <ul>
-        <li><a href="#effects">Effects from Roblox pieces</a></li>
+        <li><a href="#effects">Effects from Blender</a></li>
         <li><a href="#physics">Physics</a></li>
         <li><a href="#together">Animate together</a></li>
         <li><a href="#cutscenes">Cutscenes</a></li>
         <li><a href="#reference">Sound, video &amp; pictures</a></li>
       </ul>
 
-      <p class="toc-label">Effects</p>
-      <ul>
-        <li><a href="#vfx-guide">VFX Studio</a></li>
-        <li><a href="#procedural-guide">Procedural engine</a></li>
-        <li><a href="#engine-additions">What the engine gained</a></li>
-      </ul>
-
       <p class="toc-label">Advanced</p>
       <ul>
         <li><a href="#mcp">Claude &amp; MCP</a></li>
-        <li><a href="#mobile">Phone companion</a></li>
         <li><a href="#shortcuts">Keyboard shortcuts</a></li>
       </ul>
 
@@ -191,7 +183,7 @@
           <li>In Cadence, click the <strong>Studio offline</strong> chip in the title bar. It writes
             <code>CadenceBridge.lua</code> into your Roblox plugins folder for you.</li>
           <li>Restart Roblox Studio.</li>
-          <li>In Studio, open <strong>Game Settings &rarr; Security</strong> and turn on
+          <li>In Studio, open <strong>Experience Settings &rarr; Security</strong> and turn on
             <strong>Allow HTTP Requests</strong>.</li>
           <li>On the new <strong>Cadence Animator</strong> toolbar tab in Studio, click
             <strong>Connect</strong>.</li>
@@ -444,11 +436,11 @@
           clipboard.
         </p>
 
-        <h3>Effects &rarr; Luau</h3>
+        <h3>Imported effects &rarr; Roblox</h3>
         <p>
-          VFX documents export the same way: one self-contained LocalScript with the curves
-          pre-baked. Effects are not written into a <code>KeyframeSequence</code> — that format has
-          no slot for them.
+          An imported 3D effect goes to Studio from its panel (<em>Send to Roblox Studio</em>): the Cadence plugin
+          saves it in your place, and your cutscene script plays it on the same frames, at the same size and place.
+          Effects are not written into a <code>KeyframeSequence</code>: that format has no slot for them.
         </p>
 
         <h3>Files</h3>
@@ -460,18 +452,25 @@
       </section>
 
       <section id="effects">
-        <h2>Effects from Roblox&rsquo;s own pieces</h2>
+        <h2>Effects from Blender and other apps</h2>
         <p>
-          <strong>+ Effect</strong> on the timeline starts an effect from a piece: Particles, Beam, Trail, Part,
-          Light, Highlight, Camera shake or Screen flash. Put it on any part of anything (a hand, a sword, the
-          ground), add more pieces, and every Roblox property is there to set and to key over time. Use the built-in
-          pictures, import your own, or draw one. There are no ready-made effects: you build exactly the one you
-          want.
+          Cadence does not make effects: you bring the one you made. Drop the file on the view (or
+          <em>Import</em>) and choose <em>An effect</em>: a <code>.glb</code> or <code>.fbx</code> from Blender, Maya,
+          Houdini or Cinema 4D with every animation in it; pictures in a row, an animated GIF, a grid of frames, or a
+          video. It plays its own animation exactly as it was made, where you dropped it (or on the body part you had
+          selected, following it), from the frame you were on.
         </p>
-        <p>
-          Effects play in the view with the animation, and export as a ModuleScript that plays on the animation&rsquo;s
-          events in your game (<em>Export &rarr; Animation and effects</em>).
-        </p>
+        <ul>
+          <li>Drag its <strong>orange bar</strong> on the timeline to choose when it plays.</li>
+          <li>Its size, see-through, brightness, colour and its own time are <strong>keyable</strong>: freeze it,
+            slow it, play it backwards, land a moment on a hit frame.</li>
+          <li>A 3D effect goes to Roblox Studio with <em>Send to Roblox Studio</em>: it is saved in your place, and
+            your exported cutscene plays it. Nothing is uploaded.</li>
+          <li>In a <strong>published</strong> game, turn on <em>Experience Settings &rarr; Security &rarr; Allow Mesh /
+            Image APIs</em> in Studio (on the Creator Dashboard: <em>Configure &rarr; Settings &rarr; Enable Mesh / Image
+            APIs</em>): the game builds the effect&rsquo;s parts when it plays them.</li>
+          <li>Picture effects play in Cadence; Roblox does not let apps upload pictures yet.</li>
+        </ul>
       </section>
 
       <section id="physics">
@@ -502,6 +501,8 @@
             (the session then gets a new code, so they cannot come back).</li>
           <li>The link stops working the moment you end the session. Your PC is the server; nothing else on it is
             reachable through the link.</li>
+          <li>Hosting a session needs <strong>Pro</strong> or <strong>Studio</strong>; anyone with the app can
+            join one.</li>
         </ul>
       </section>
 
@@ -510,7 +511,8 @@
         <p>
           <em>Export a cutscene</em> (command palette) writes <strong>one Roblox ModuleScript</strong> for the whole
           scene: every character&rsquo;s joints frame by frame, the camera (with what it aims at or rides on), the
-          effects and the sounds. In your game:
+          3D effects you imported (send each one to your place once: see <a href="#effects">Effects</a>) and the
+          sounds. In your game:
         </p>
         <pre><code>local Cutscene = require(ReplicatedStorage.MySceneCutscene)
 Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
@@ -526,306 +528,16 @@ Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
             footage.</li>
           <li><strong>A picture or a GIF</strong> can be the background.</li>
           <li><strong>Draw</strong> (<kbd>O</kbd>) sketches the pose you are going for right in the view.</li>
-          <li><strong>Your library</strong> keeps poses, animations and effects to use again in any project.</li>
+          <li><strong>Your library</strong> keeps poses and animations to use again in any project.</li>
         </ul>
-      </section>
-
-      <section id="vfx-guide">
-        <h2>VFX Studio</h2>
-        <p>
-          A separate window, opened from <strong>VFX Studio</strong> in the title bar. It has its own
-          document, its own undo stack and its own autosave — nothing it does touches the animator's
-          state until you deliberately send an effect over.
-        </p>
-
-        <h3>How an effect is built</h3>
-        <p>
-          An effect is a document of stacked <strong>layers</strong>, each with a clip window on a
-          local timeline. Six layer types: <strong>emitter</strong>, <strong>shape</strong>,
-          <strong>light</strong>, <strong>screen</strong>, <strong>shake</strong> and
-          <strong>sound</strong>. Any property on any layer can be driven by a curve or an expression,
-          and eight <strong>modifiers</strong> — noise, wind, pulse, flicker, orbit, fade in/out,
-          gradient shift and glow boost — layer on top.
-        </p>
-        <p>
-          Sampling is a pure function of the frame number. There is no running simulation to fall out
-          of sync, which is why you can scrub to frame 40 from anywhere and get identical output every
-          time, and why the animator can render any frame on demand.
-        </p>
-
-        <h3>Three ways to start</h3>
-        <ul>
-          <li><strong>Sketch it</strong> — draw the effect. Paint five layers on one canvas (shape,
-            colour, density, motion, energy) and Cadence composes about thirty complete effects from
-            low-level primitives, each fully editable. Compositions are assembled fresh every time
-            rather than picked off a shelf of finished effects.</li>
-          <li><strong>The library</strong> — 25 multi-layer archetypes across 6 colour themes and 3
-            scales, plus 396 single-emitter particle presets to use as ingredients.</li>
-          <li><strong>From scratch</strong> — an empty document and the layer inspector.</li>
-        </ul>
-
-        <h3>Diagnostics</h3>
-        <p>
-          A validation pass with stable identifiers flags problems in an effect, marks which ones are
-          safe to auto-fix, reports performance concerns, and shows per-layer badges for how
-          faithfully each layer survives the trip to Roblox.
-        </p>
-        <p class="muted">
-          The visual node editor alongside the inspector is early: eight node types covering create,
-          appearance, motion, physics, timing and output. The layer inspector is the complete path.
-        </p>
-      </section>
-
-      <section id="procedural-guide">
-        <h2>Procedural engine</h2>
-        <p>
-          A third way to author an effect, next to hand-built layers and the v1 node graph. Start one
-          from <strong>Presets &rarr; Start a Procedural Effect</strong>. It opens on a small working
-          effect rather than an empty canvas, and every node in that starting graph is a primitive you
-          can take apart.
-        </p>
-        <p>
-          A procedural effect is its own document. It does not compile down to a layer-based effect,
-          because a layer-based effect can only express its six layer types and eight modifiers &mdash;
-          so the timeline's track column and the layer inspector are empty while one is open, and the
-          panel tells you what is driving the effect instead.
-        </p>
-
-        <h3>The idea</h3>
-        <p>
-          Effects are composed from small operations rather than chosen and adjusted. That is why
-          there is no &ldquo;colour over lifetime&rdquo; control anywhere: you wire a particle's
-          normalised age into a gradient and into colour, and the same three nodes give you size over
-          lifetime, opacity over distance or emission over speed.
-        </p>
-
-        <p>
-          The pattern repeats. Forces are vector fields, so gravity is a constant direction and
-          turbulence is curl noise, and combining them is an <code>Add</code>. Colliders are distance
-          fields, so one collider node handles a plane, a sphere, a capsule, and anything you built by
-          combining them &mdash; the surface to bounce off is worked out from the field itself.
-          Emitters take any geometry at all, so particles can be born from a shape nobody anticipated.
-        </p>
-
-        <h3>How you edit one</h3>
-        <p>
-          On the canvas, in VFX Studio &mdash; press <strong>Nodes</strong>, or
-          <strong>Open the node graph</strong> in the inspector. Every node in the catalogue is in the
-          add palette, which is search-first because a nested menu over 389 types is a worse tool than
-          a text box: type <em>swirl</em> and Curl Noise comes up. Sockets are coloured by type and
-          light up while you drag a wire to show what will accept it, values are edited in place, and
-          a node group opens so you can see what it is made of.
-        </p>
-        <p>
-          Claude edits the same graph through the same model &mdash; it is a second pair of hands, not a
-          privileged one. Anything it builds opens on the canvas as the actual nodes that produced it,
-          and anything you change there it reads back immediately. Ask for what you want &mdash;
-          &ldquo;make the smoke swirl more and fade to blue&rdquo; &mdash; rather than for particular
-          nodes, and take over by hand whenever you would rather place them yourself. It can also pull
-          in a ready-made node group (Curl Motion, Fire Turbulence, Soft Glow, Radial Burst, Dissolve
-          and others), each of which is a composition of primitives you can open up and take apart.
-        </p>
-        <p class="muted">
-          The inspector shows what the effect is doing while you work: node and connection counts, how
-          many elements the current frame actually drew, and any warnings.
-        </p>
-
-        <h3>Fields, textures and volumes</h3>
-        <p>
-          A <strong>field</strong> is a value that varies over space, time, a surface or a particle,
-          and it is evaluated wherever it is asked. A <strong>texture</strong> and a
-          <strong>volume grid</strong> are fixed grids, evaluated once. Both exist because blurring,
-          edge detection and dilation need neighbouring values, and a continuous field has no
-          neighbours. <code>Rasterize</code> and <code>Bake To Volume</code> are the visible moments a
-          field becomes pixels or voxels &mdash; separate nodes on purpose, so you can see where the
-          resolution was fixed rather than discovering it partway down a chain.
-        </p>
-        <p class="muted">
-          A volume grid is also a cache: bake an expensive noise chain once, then sample it per
-          particle for a fraction of the cost.
-        </p>
-
-        <h3>Simulation and scrubbing</h3>
-        <p>
-          Particles are simulated rather than computed from a formula, which is what makes forces,
-          drag and collisions possible. Scrubbing stays exact anyway: the solver keeps checkpoints and
-          replays from the nearest one, so a frame looks identical whether you played into it or
-          jumped backwards onto it.
-        </p>
-
-        <h3>Exporting to Roblox</h3>
-        <p>
-          Roblox decides what runs natively inside Roblox. It does not decide what Cadence can author.
-          So the exporter classifies every render pass and says which it is, before you save anything:
-        </p>
-        <ul>
-          <li><strong>Native</strong> &mdash; a real ParticleEmitter. Colour gradients and size curves
-            become genuine ColorSequences and NumberSequences. As with any Roblox emitter this is a
-            statistical match: Roblox rolls its own per-particle randomness, so individual particles
-            differ while the effect reads the same.</li>
-          <li><strong>Converted</strong> &mdash; a Beam or a PointLight, with its values baked per
-            frame.</li>
-          <li><strong>Baked</strong> &mdash; motion Roblox cannot reproduce, such as curl noise or
-            collisions, recorded frame by frame and replayed. Correct, but a recording: it plays back
-            identically every time.</li>
-          <li><strong>Unsupported</strong> &mdash; refused, with the reason. A mesh cannot be built at
-            runtime in Roblox, so exporting one as several hundred Parts would look wrong and run
-            badly; it says so rather than doing it.</li>
-        </ul>
-        <p class="muted">
-          Procedural effects cannot be sent to the animator's timeline yet &mdash; that holds
-          layer-based effects. Lua export works.
-        </p>
-
-        <h3>What is not built</h3>
-        <p>
-          Up to 0.10.0 there was no fluid or pyro solver, no volumetric rendering and no mesh editing,
-          so genuinely simulated fire and raymarched clouds were out of reach. Those shipped in 0.11.0
-          &mdash; see <a href="#engine-additions">what the engine gained</a>. Still absent: liquids with a
-          free surface, which need a different solver, and GPU compute, so a large simulation is a bake
-          rather than real time.
-        </p>
-        <p class="muted">
-          Where a capability is missing the node for it is missing too. The type system refuses to
-          register a node against a subsystem that does not exist, so there is no control that appears
-          to work and quietly does nothing.
-        </p>
-      </section>
-
-      <section id="engine-additions">
-        <h2>What the engine gained</h2>
-        <p>
-          Six things the procedural engine could not do at 0.10.0 shipped in 0.11.0.
-          Neighbours, events, fire and smoke are part of the <a href="#pro">Pro simulation pack</a>; the
-          Effect Sheet, mesh editing and zones are free.
-        </p>
-
-        <h3>Neighbours: flocking, keep apart, liquid pressure</h3>
-        <p>
-          Until now a force field was evaluated at a point and knew only about that point. The particle
-          solver now keeps a spatial hash and hands every field a <em>neighbour query</em>, so a force
-          can look at the particles around it. Three forces use it:
-        </p>
-        <ul>
-          <li><strong>Flock</strong> &mdash; Reynolds&rsquo; three rules: do not crowd your neighbours
-            (<em>keep apart</em>, stronger the closer they get inside a personal-space radius), fly the
-            way they fly (<em>match velocity</em>) and stay near the group (<em>stay together</em>).
-            Each rule has its own weight, so zeroing two of them gives a pure separation or a pure
-            gathering force, and the total is clamped so a dense crowd cannot explode.</li>
-          <li><strong>Keep Apart</strong> &mdash; the separation rule on its own, for debris that should
-            not pile up.</li>
-          <li><strong>Liquid Pressure</strong> &mdash; particles resist being squeezed together and drag
-            on each other, which is what makes a stream of them puddle and slosh rather than pass
-            through itself.</li>
-        </ul>
-        <p>
-          They are ordinary vector fields, so they add to gravity, wind and curl noise with an
-          <code>Add</code> node, and their weights can themselves vary per particle. Four reads go with
-          them &mdash; <strong>Neighbour Count</strong>, <strong>Crowding</strong>, <strong>Nearest
-          Neighbour</strong> and <strong>Neighbours&rsquo; Velocity</strong> &mdash; so a look can depend
-          on how packed the particles are: brighter in a crowd, larger when alone.
-        </p>
-        <p class="muted">
-          The neighbourhood is a snapshot taken at the start of each substep, so every particle sees the
-          same picture whatever order they are processed in, and scrubbing stays exact. Roblox particles
-          cannot see each other, so on export this motion is baked per frame.
-        </p>
-
-        <h3>Events and sub-emission</h3>
-        <p>
-          A <strong>Simulate</strong> node now reports everything that happens inside it as an event
-          stream: births, deaths, collisions, a <em>trigger</em> when a condition you write becomes true
-          for a particle (age above a value, speed below one, position past a line), and an
-          <em>interval</em> tick every N seconds per particle.
-        </p>
-        <ul>
-          <li><strong>Particle Events</strong> filters that stream to one kind, optionally keeping only a
-            share of it &mdash; a chance of 0.3 keeps roughly a third, decided per event and per frame so
-            it replays identically.</li>
-          <li>An <strong>Emitter</strong> has a new <em>Spawn from events</em> input, with <em>particles per
-            event</em> and <em>inherit velocity</em>. Feed it deaths for sparks on impact; feed it an
-            interval of 0.05&nbsp;s with inheritance set low for a trail behind every particle.</li>
-        </ul>
-        <p class="muted">
-          Events are recorded per frame on the parent simulation and a child reads that history, so a
-          child never runs inside the parent&rsquo;s step loop and a frame looks the same whether you played
-          into it or jumped to it. Roblox has no sub-emission; child particles are baked per frame on
-          export.
-        </p>
-
-        <h3>Also landed, documented when it ships</h3>
-        <p>
-          Two larger pieces are in the engine as well and get their own sections here with the release
-          that carries them: the <strong>Effect Sheet</strong> &mdash; every effect as a sheet of things you
-          can see, every value with a &ldquo;how does it vary?&rdquo; menu and a live thumbnail, handles on
-          the stage, nodes kept underneath &mdash; and a <strong>grid fluid solver with a volume
-          renderer</strong> for smoke, fire and clouds, baked to flipbooks for Roblox.
-        </p>
-
-        <h3 id="engine-pyro">Fire, smoke and clouds &mdash; a real gas simulation</h3>
-        <p>
-          <strong>Simulate Smoke &amp; Fire</strong> is a grid fluid solver (semi-Lagrangian advection,
-          buoyancy, vorticity confinement, a pressure projection) with combustion: fuel above an ignition
-          temperature burns into heat and soot, and the heat lifts the plume. <strong>Cloud</strong> bakes a
-          lumpy, drifting volume. The <strong>Volume Renderer</strong> draws either as see-through gas &mdash;
-          density absorbs, heat glows through a colour table, one light with self-shadowing &mdash; and the
-          Effect Sheet offers both as <em>Fire &amp; smoke</em> and <em>A cloud</em>. Preview resolutions are
-          16&sup3;&ndash;64&sup3; on the CPU with checkpointed scrubbing.
-        </p>
-        <p class="muted">
-          Roblox cannot render volumes; on export a volume pass is baked to an 8&times;8 flipbook sheet, the
-          way Roblox fire and smoke are made by hand, and the export offers the PNG to save and upload.
-        </p>
-
-        <h3 id="engine-mesh">Mesh editing with real connectivity</h3>
-        <p>
-          A new <strong>Mesh</strong> category: Merge By Distance, Flip Faces, Extrude Faces (region or
-          individual, with <em>top</em> and <em>side</em> selections out), Inset Faces, Subdivide Mesh (Loop
-          smoothing), Smooth Mesh, Mesh Islands, Separate Geometry, Delete Faces, Duplicate Elements,
-          <strong>SDF To Mesh</strong> (marching tetrahedra &mdash; metaballs are a smooth union of spheres
-          fed to it), Volume To Mesh, <strong>Mesh To SDF</strong> (angle-weighted pseudonormals, so the
-          sign is right at corners), Mesh Boolean through distance fields, Curve To Mesh (a twist-free sweep
-          with per-point radius and custom profiles), Fill Curve, Trim Curve, Fillet Curve, Bezier Curve,
-          Spiral, Star, Icosphere and Attribute Statistics. Everything stays a point table plus a face
-          table; each operation derives the adjacency it needs.
-        </p>
-
-        <h3 id="engine-zones">Repeat and simulation zones</h3>
-        <p>
-          Every node group now has two settings: <strong>Repeat</strong> runs the group N times, feeding each
-          output back into the input of the same name (a recursive subdivision, a growth step applied ten
-          times); <strong>Carry over frames</strong> makes each frame start from the previous frame&rsquo;s
-          outputs &mdash; a simulation zone for anything the particle solver does not cover. Scrubbing
-          replays from the nearest checkpoint, and each replayed frame sees its own time.
-        </p>
-
-        <h3 id="engine-sheet">The Effect Sheet</h3>
-        <p>
-          The procedural inspector is now a sheet: every drawn thing, its properties, and for each one a
-          <em>how does it vary</em> menu (over life, over time, by height, by speed, by crowding, noise&hellip;)
-          with live thumbnails rendered by the real engine. Handles on the stage move emitters, directions
-          and radii; a hero-particle strip shows one particle&rsquo;s life. It is a lossless view of the same
-          graph the node editor shows &mdash; nothing is approximated, and <em>Show as nodes</em> is the same
-          object.
-        </p>
-
       </section>
 
       <section id="mcp">
         <h2>Claude and MCP</h2>
         <p>
-          Cadence ships a Model Context Protocol server with <strong>more than 200 tools</strong> for the
-          animator, VFX Studio and the procedural engine. Claude can add rigs, set
-          exact keyframe values, solve IK, edit curves, build effects, run the quality checker and
-          export to Studio.
-        </p>
-        <p>
-          The procedural tools are structured graph APIs rather than UI automation: Claude reads the
-          node catalogue, describes a node's exact sockets and units before using it, wires the graph,
-          then verifies. <code>pnx_verify_range</code> exists because a single-frame check is the
-          commonest false positive there is — an effect can be valid at frame 0 and empty by frame 40.
-          Everything it reports is technical validity; nothing claims to judge whether an effect looks
-          right.
+          Cadence ships a Model Context Protocol server with about 150 tools for the animator.
+          Claude can add rigs, set exact keyframe values, solve IK, edit curves, run the quality checker
+          and export to Studio.
         </p>
 
         <h3>Connecting it</h3>
@@ -855,23 +567,6 @@ Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
           Every write tool returns a fresh read-back of what changed, so a caller never has to assume
           a mutation landed.
         </p>
-      </section>
-
-      <section id="mobile">
-        <h2>Phone companion</h2>
-        <p>
-          Click <strong>&#128241; Mobile</strong> and Cadence starts a small local server and a
-          temporary Cloudflare tunnel, then shows a QR code. Open it on your phone and you get a real
-          three.js viewport — the actual rig, not a screenshot stream — that you can orbit and scrub.
-        </p>
-        <ul>
-          <li>Access is gated by a pairing token carried in the URL fragment.</li>
-          <li>There is a view-only toggle, and commands from the phone are limited to a small
-            allowlist.</li>
-          <li>The tunnel is temporary and needs no Cloudflare account. Restarting the app gives a new
-            address; closing it ends access.</li>
-          <li>It is off unless you turn it on.</li>
-        </ul>
       </section>
 
       <section id="shortcuts">
@@ -1073,7 +768,7 @@ Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
         <div class="panel">
           <dl class="kv">
             <div><dt>Cadence</dt><dd>$8 once, after a free week. The whole animator.</dd></div>
-            <div><dt>Pro</dt><dd>$10 a month or $100 a year. The app, plus the VFX simulation pack, procedural export and every new Pro tool.</dd></div>
+            <div><dt>Pro</dt><dd>$10 a month or $100 a year. The app, plus hosting live sessions with friends and every new Pro tool.</dd></div>
             <div><dt>Studio</dt><dd>$15 a month or $150 a year for 5 accounts, then $2 a month ($20 a year) for each one more. Everything in Pro.</dd></div>
           </dl>
         </div>
@@ -1107,7 +802,7 @@ Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
         <h3>The Studio chip stays red</h3>
         <p>Work through these in order:</p>
         <ul>
-          <li>Is <strong>Allow HTTP Requests</strong> on in <strong>Game Settings &rarr;
+          <li>Is <strong>Allow HTTP Requests</strong> on in <strong>Experience Settings &rarr;
             Security</strong>? It is per-place, so a different place needs it again.</li>
           <li>Did you restart Studio after the plugin was installed?</li>
           <li>Did you click <strong>Connect</strong> on the Cadence toolbar tab in Studio?</li>
@@ -1162,7 +857,7 @@ Cutscene.play()   -- characters are found by their names in Cadence</code></pre>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
           <li><a href="index.html#features">Animator</a></li>
-          <li><a href="index.html#vfx">VFX</a></li>
+          <li><a href="index.html#vfx">Effects</a></li>
           <li><a href="docs.html" aria-current="page">Docs</a></li>
           <li><a href="pricing.html">Pricing</a></li>
           <li><a href="parents.html">Parent FAQ</a></li>
