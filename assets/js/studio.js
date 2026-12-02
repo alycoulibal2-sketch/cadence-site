@@ -339,8 +339,9 @@ async function load(quiet) {
     const res = await fetch(`${API}/studio?from=${from}&to=${to}`, { headers: { Authorization: 'Bearer ' + token } });
     const j = await res.json().catch(() => ({}));
     if (res.status === 403) { stop(); showGate(`${user.email} is not the owner's account. Sign in with your own Google account.`, true); return; }
-    if (res.status === 404) throw new Error('The server does not have the Studio part yet (cadence-api needs one deploy).');
-    if (!res.ok) throw new Error(j.error || `Error ${res.status}`);
+    // 404 means "no such door" only when the server says so; it also answers 404 to a sign-in it cannot read
+    if (res.status === 404 && /not found/i.test(j.error || '')) throw new Error('The server does not have the Studio part yet (cadence-api needs one deploy).');
+    if (!res.ok) { if (/sign.?in/i.test(j.error || '')) { stop(); await signOut(auth); showGate(j.error, false); return; } throw new Error(j.error || `Error ${res.status}`); }
     data = j; lastError = null;
     live.classList.remove('off');
     liveTxt.textContent = 'Updated ' + new Date().toLocaleTimeString('en-GB');
