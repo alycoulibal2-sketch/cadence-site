@@ -220,7 +220,7 @@ if (thanks) {
       } catch (_) { }
       await new Promise((r) => setTimeout(r, 2500));
     }
-    thanks.innerHTML = `<p>Your payment went through, but the plan has not shown up yet. Reload this page in a minute. If it still is not there, write to <a href="mailto:support@corvexsa.com">support@corvexsa.com</a> with your Stripe receipt.</p>`;
+    thanks.innerHTML = `<p>Your payment went through, but the plan has not shown up yet. Reload this page in a minute. If it still is not there, write to <a href="mailto:help@corvexsa.com">help@corvexsa.com</a> with your Stripe receipt.</p>`;
   });
 }
 

@@ -221,7 +221,7 @@
     { label: 'Troubleshooting', group: 'Docs', href: 'docs.html#troubleshooting' },
 
     { label: 'All releases', group: 'Project', href: 'https://github.com/' + REPO + '/releases' },
-    { label: 'Report a problem or a concern', group: 'Project', href: 'mailto:support@corvexsa.com' }
+    { label: 'Report a problem or a concern', group: 'Project', href: 'mailto:help@corvexsa.com' }
   ];
 
   var cmdk = $('#cmdk');

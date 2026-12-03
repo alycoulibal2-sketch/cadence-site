@@ -31,5 +31,5 @@ window.CADENCE_CONFIG = {
 
   /* The support address shown on every contact line. It must be a Corvexsa
      address, never a personal one. Empty: the pages show "[SUPPORT EMAIL]". */
-  SUPPORT_EMAIL: 'support@corvexsa.com'
+  SUPPORT_EMAIL: 'help@corvexsa.com'
 };
