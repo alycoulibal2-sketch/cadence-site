@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1f1f1f">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <!-- CADENCE STUDIO (2026-12-02): every number about Cadence, for its owner only. The page holds no data: after a
-     Google sign-in it asks cadence-api GET /studio, which answers only Aly's own accounts (OWNER_EMAILS).
+     Google sign-in it asks cadence-api GET /studio, which answers only the owner's accounts (OWNER_EMAILS).
      Colours: the dataviz reference palette's dark/light steps (blue = the one series; gray = the period before). -->
 <style>
   .viz-root, :root {
@@ -62,7 +62,7 @@
   nav.side button:hover { background: var(--surface-2); }
   nav.side button.on { color: var(--text-primary); background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); font-weight: 600; }
   main { padding: 24px 32px 64px; max-width: 3600px; width: 100%; }
-  /* very wide screens (Aly's is 5120 x 1440): the realtime card gets more room, the lists more columns */
+  /* very wide screens (5120 x 1440): the realtime card gets more room, the lists more columns */
   @media (min-width: 2400px) { .g-main { grid-template-columns: minmax(0, 1fr) 420px; } .g-cols { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); } }
   h1 { font-size: 24px; font-weight: 600; margin: 4px 0 18px; letter-spacing: -0.01em; }
   h2 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
@@ -157,6 +157,7 @@
     <option value="90">Last 90 days</option>
     <option value="life">Lifetime (since the counter started)</option>
   </select>
+  <a class="btn" href="inbox.html" style="color:inherit;text-decoration:none" title="What visitors said to the help chat">Help inbox</a>
   <button class="btn" id="theme" title="Light or dark">◐</button>
   <div class="who" id="who"></div>
 </header>

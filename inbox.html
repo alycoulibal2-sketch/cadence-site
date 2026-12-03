@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence Help inbox</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f1f1f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<!-- CADENCE HELP INBOX (2026-12-03): what visitors said to the help chat, for the owner only. The page holds no data: after a
+     Google sign-in it asks cadence-api GET /help/inbox, which answers only the owner's accounts (OWNER_EMAILS).
+     Three things: messages waiting for an answer, what people asked for (sorted by what it is about),
+     and every chat of the last days. Same look as Cadence Studio (studio.html). -->
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #181818; --surface-1: #212121; --surface-2: #2a2a2a; --line: #353535; --line-soft: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #a8a8a8; --text-tertiary: #7c7c7c;
+    --accent: #338ced; --accent-soft: rgba(51, 140, 237, 0.16); --good: #0aac23; --good-soft: rgba(10, 172, 35, 0.14); --warn: #e0a030; --warn-soft: rgba(224, 160, 48, 0.15); --bad: #eb6263;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --page: #f4f4f4; --surface-1: #ffffff; --surface-2: #f2f2f2; --line: #dedede; --line-soft: #ececec;
+    --text-primary: #191919; --text-secondary: #5e5e5e; --text-tertiary: #8a8a8a;
+    --accent: #257de0; --accent-soft: rgba(37, 125, 224, 0.12); --good: #008a17; --good-soft: rgba(0, 138, 23, 0.1); --warn: #a86a00; --warn-soft: rgba(168, 106, 0, 0.12); --bad: #d93a3b;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--text-primary); font: 14px/1.5 Roboto, "Segoe UI", system-ui, sans-serif; }
+  button, textarea { font: inherit; color: inherit; }
+  a { color: var(--accent); }
+  a.btn { color: inherit; text-decoration: none; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 20px; background: var(--surface-1); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; white-space: nowrap; }
+  .brand .mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 15px; }
+  .spacer { flex: 1; }
+  .muted { color: var(--text-secondary); }
+  .btn { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  .btn:hover { border-color: var(--text-tertiary); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .btn.small { padding: 4px 10px; font-size: 12.5px; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+
+  main { padding: 22px 28px 64px; max-width: 3600px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  .tile b { display: block; font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile span { color: var(--text-secondary); font-size: 13px; }
+  .tile.hot b { color: var(--warn); }
+
+  /* three columns side by side when there is room (a super-wide screen is 5120 across), one under the other when not */
+  .cols { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  @media (min-width: 1500px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); } }
+  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .card h2 { font-size: 16px; font-weight: 600; margin: 0 0 2px; }
+  .card .sub { color: var(--text-secondary); font-size: 13px; margin: 0 0 14px; }
+  .empty { color: var(--text-tertiary); padding: 18px 0 6px; }
+
+  .item { border-top: 1px solid var(--line-soft); padding: 14px 0; }
+  .item:first-of-type { border-top: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--text-secondary); font-size: 12.5px; margin-bottom: 6px; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+  .chip.open { background: var(--warn-soft); border-color: transparent; color: var(--warn); font-weight: 600; }
+  .chip.done { background: var(--good-soft); border-color: transparent; color: var(--good); }
+  .chip.kind { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+  .said { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .quote { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--line); color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  .talk { display: grid; gap: 6px; margin: 10px 0 0; max-height: 380px; overflow: auto; padding-right: 4px; }
+  .talk p { margin: 0; padding: 7px 11px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 92%; font-size: 13.5px; }
+  .talk .user { background: var(--accent-soft); justify-self: end; }
+  .talk .bot { background: var(--surface-2); justify-self: start; }
+  .talk .ours { background: var(--good-soft); justify-self: start; }
+  .talk .btns { justify-self: start; color: var(--text-tertiary); font-size: 12px; padding: 0 4px; background: none; }
+  details > summary { cursor: pointer; color: var(--accent); font-size: 13px; margin-top: 6px; }
+  .answer { display: grid; gap: 8px; margin-top: 10px; }
+  .answer textarea { width: 100%; min-height: 74px; resize: vertical; background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  .answer .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .group { margin: 0 0 6px; padding: 12px 0 4px; border-top: 1px solid var(--line-soft); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  .group:first-of-type { border-top: 0; padding-top: 0; }
+  .group .n { color: var(--text-secondary); font-weight: 400; }
+  .req { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; }
+  .req .said { flex: 1; min-width: 0; }
+  .gate { max-width: 460px; margin: 12vh auto; text-align: center; }
+  .gate h1 { font-size: 24px; font-weight: 600; }
+  .err { color: var(--bad); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">C</span>Help inbox</div>
+  <span class="muted" id="when"></span>
+  <span class="spacer"></span>
+  <a class="btn" href="studio.html">Cadence Studio</a>
+  <span class="muted" id="who"></span>
+  <button class="btn" id="out" type="button" hidden>Sign out</button>
+</header>
+<main id="main">
+  <div class="gate" id="gate">
+    <h1>Cadence Help inbox</h1>
+    <p class="muted">What visitors said to the help chat. Only the owner of Cadence can open it.</p>
+    <p><button class="btn primary" id="in" type="button">Sign in with Google</button></p>
+    <p class="err" id="gateErr"></p>
+  </div>
+</main>
+<script src="assets/js/config.js"></script>
+<script type="module" src="assets/js/inbox.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@
    services/stats/ on the main branch; privacy.html says the same thing.
 
    Visiting stats.html once with the key turns counting off in that browser
-   (localStorage 'cadence-stats-me'), so Aly's own visits never count.
+   (localStorage 'cadence-stats-me'), so the owner's own visits never count.
    ========================================================================== */
 (function () {
   'use strict';

@@ -125,7 +125,7 @@ it never downgrades, and it blanks the hashes (`[data-stale-on-update]`) rather 
 **Payments are not open.** The paid plans are written into the HTML as "Opening soon" buttons that
 link nowhere, and no page links to a checkout. The old one-time $9 / $12 Payment Links were removed
 from the site and from `config.js`. Opening payments (the new Payment Links, the ask-a-parent
-checkout, Manage plan) is a separate step that needs Aly's "go live" first
+checkout, Manage plan) is a separate step that needs the owner's "go live" first
 (`CadenceAI/design/research/money.md` §12-13).
 
 `assets/js/config.js` holds two strings; an **empty string means "not open yet"**:
