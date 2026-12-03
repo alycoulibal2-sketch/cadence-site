@@ -21,13 +21,13 @@ const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // 1.0.0 (2026-11-28): the app $8 once after a free week; Pro and Studio include it; Studio is 5 accounts
-// plus $2 a month ($20 a year) for each one more. services/cadence-api/src/plans.js is the source of truth.
+// plus $5 a month ($50 a year) for each one more. services/cadence-api/src/plans.js is the source of truth.
 const PLAN_NAMES = {
   app: 'Cadence, bought once', pro_monthly: 'Cadence Pro, monthly', pro_yearly: 'Cadence Pro, yearly',
   studio_monthly: 'Cadence Studio, monthly', studio_yearly: 'Cadence Studio, yearly', founder: 'Founders: Pro forever',
 };
 const TIER_NAMES = { free: 'No plan yet', trial: 'The free week', app: 'Cadence', pro: 'Pro', studio: 'Studio', founder: 'Founder · Pro forever' };
-const SEAT_PRICE = { monthly: 2, yearly: 20 };
+const SEAT_PRICE = { monthly: 5, yearly: 50 };
 const STUDIO_PRICE = { monthly: 5, yearly: 50 };
 
 export const ready = new Promise((resolve) => { const off = onAuthStateChanged(auth, (u) => { off(); resolve(u); }); });
@@ -187,7 +187,7 @@ async function team(box, m) {
         <button type="button" class="btn btn-ghost btn-sm" data-seat-step="1" aria-label="One account more">+</button>
         <button type="button" class="btn btn-ghost btn-sm" id="seatSave" hidden>Change to <span id="seatWant2"></span> accounts</button>
       </div>
-      <p class="small muted" style="margin:4px 0 0">5 accounts are in the plan; each one more is $2 a month ($20 a year). Stripe adjusts your next bill for the days left.</p>`;
+      <p class="small muted" style="margin:4px 0 0">5 accounts are in the plan; each one more is $5 a month ($50 a year). Stripe adjusts your next bill for the days left.</p>`;
     for (const b of $$('[data-rm]', box)) b.addEventListener('click', () => save(t.members.filter((_, i) => i !== Number(b.dataset.rm))));
     $('#teamAdd', box)?.addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', e.target).value.trim(); if (v) save([...t.members, v]); });
     let want = t.seats;

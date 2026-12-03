@@ -185,7 +185,7 @@
     { label: 'Compared to Moon Animator 2', group: 'Product', href: 'index.html#compare' },
     { label: 'Frequently asked questions', group: 'Product', href: 'index.html#faq' },
     { label: 'Pricing — Cadence $8, Pro, Studio', group: 'Plans', href: 'pricing.html' },
-    { label: 'Studio — 5 accounts, $2 for each one more', group: 'Plans', href: 'pricing.html#plan-studio' },
+    { label: 'Studio — 5 accounts, $5 for each one more', group: 'Plans', href: 'pricing.html#plan-studio' },
     { label: 'For parents', group: 'Plans', href: 'parents.html' },
     { label: 'Ask a parent', group: 'Plans', href: 'parents.html#ask' },
     { label: 'Your account and team', group: 'Plans', href: 'account.html' },
