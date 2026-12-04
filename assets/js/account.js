@@ -135,8 +135,11 @@ if (acct) {
       if (m.tier === 'trial' || m.tier === 'free') {
         const left = m.tier === 'trial' ? Math.max(0, Math.ceil((Date.parse(m.trial_until) - Date.now()) / 86400000)) : 0;
         out.innerHTML = `<p class="small muted" style="margin:0 0 8px">Signed in as <strong>${esc(m.email)}</strong></p>
-          <h2 style="margin:0 0 6px">${m.tier === 'trial' ? `Your free week: ${left} day${left === 1 ? '' : 's'} left` : (m.trial_used ? 'Your free week is over' : 'No plan yet')}</h2>
-          <p class="muted" style="margin:0 0 18px">${m.tier === 'trial' ? 'Cadence works fully until then. Keep it with the app ($8 once) or a plan.' : m.trial_used ? 'Your projects are safe on your PC. Buy Cadence or a plan and they open again.' : 'Open Cadence and sign in with this account: your free week starts there.'}</p>
+          <h2 style="margin:0 0 6px">${m.tier === 'trial' ? `Your free week: ${left} day${left === 1 ? '' : 's'} left` : m.ended ? `Your ${esc(TIER_NAMES[m.ended.tier] || m.ended.tier)} plan ended` : m.left_team ? 'You are no longer on a Studio team' : (m.trial_used ? 'Your free week is over' : 'No plan yet')}</h2>
+          <p class="muted" style="margin:0 0 18px">${m.tier === 'trial' ? 'Cadence works fully until then. Keep it with the app ($8 once) or a plan.'
+            : m.ended ? `${m.ended.at ? `It ended on ${esc(dateText(m.ended.at))}. ` : ''}Your projects are all still on your PC, exactly as you left them. Take it again and everything opens as before${m.ended.tier === 'studio' ? ', with your team as you left it' : ''}.`
+            : m.left_team ? `${esc(m.left_team.owner_hint)} took this account off their Studio team${m.left_team.at ? ` on ${esc(dateText(m.left_team.at))}` : ''}. Your projects are all still on your PC. Ask them to put you back, or choose a plan of your own.`
+            : m.trial_used ? 'Your projects are safe on your PC. Buy Cadence or a plan and they open again.' : 'Open Cadence and sign in with this account: your free week starts there.'}</p>
           <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary" href="pricing.html">See the prices</a>
             <button class="btn btn-ghost" id="acctOutBtn" type="button">Sign out</button>
@@ -148,15 +151,27 @@ if (acct) {
         <h2 style="margin:0 0 6px">${esc(TIER_NAMES[m.tier] || m.tier)}</h2>
         <p class="muted" style="margin:0 0 18px">${paid ? (m.plan ? esc(PLAN_NAMES[m.plan] || m.plan) + '. ' : '') + (when ? (m.renews ? 'Renews on ' : 'Ends on ') + esc(when) + '.' : 'Nothing to renew, ever.') : 'The whole animator is yours, free. Pro adds the VFX simulation pack, procedural export and every new Pro tool.'}</p>
         <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
-          ${paid && m.tier !== 'founder' ? '<button class="btn btn-ghost" id="acctManage" type="button">Manage plan</button>' : ''}
+          ${paid && !m.member && m.renews === false && m.paid_until ? '<button class="btn btn-primary" id="acctKeep" type="button">Keep my plan</button>' : ''}
+          ${paid && m.tier !== 'founder' && (!m.member || (m.double || []).length) ? '<button class="btn btn-ghost" id="acctManage" type="button">Manage plan</button>' : ''}
           ${!paid ? '<a class="btn btn-primary" href="pricing.html">See the plans</a>' : ''}
           <button class="btn btn-ghost" id="acctOutBtn" type="button">Sign out</button>
         </div>
+        ${paid && !m.member && m.renews === false && when ? `<p class="small muted" style="margin-top:14px">It stops on ${esc(when)}. Changed your mind? "Keep my plan" before then and nothing changes: no new payment today.</p>` : ''}
         ${m.member ? `<p class="small muted" style="margin-top:14px">You are in a Studio team${m.team_owner ? ` (paid by ${esc(m.team_owner)})` : ''}.</p>` : ''}
+        ${(m.double || []).map((d, i) => `<div class="note note-warn" style="margin-top:14px"><div>You also pay for <strong>${esc(TIER_NAMES[d.tier] || d.tier)}</strong>, which your ${esc(TIER_NAMES[m.tier] || m.tier)} already includes. <button class="btn btn-ghost btn-sm" type="button" data-stop="${i}">Stop paying for ${esc(TIER_NAMES[d.tier] || d.tier)}</button><br><span class="small muted">It keeps running until the end of what is paid${d.paid_until ? ` (${esc(dateText(d.paid_until))})` : ''}, then stops. Nothing is charged.</span></div></div>`).join('')}
         <div id="teamBox"></div>
         <p class="small muted" style="margin-top:18px">In Cadence: open <em>Account</em> (top right) and sign in with this same Google account. Your plan follows you, on any PC.</p>`;
       $('#acctOutBtn').addEventListener('click', () => signOutNow());
       if (m.tier === 'studio' && !m.member) team($('#teamBox'), m);
+      $('#acctKeep')?.addEventListener('click', async () => {
+        try { await api('POST', '/plan/renew'); flash($('#acctStatus'), 'Your plan renews again. Nothing was charged today.', 'note-ok'); render(u); }
+        catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
+      });
+      for (const b of $$('[data-stop]')) b.addEventListener('click', async () => {
+        const d = m.double[Number(b.dataset.stop)];
+        try { await api('POST', '/plan/cancel', { subscription: d.subscription }); flash($('#acctStatus'), `${esc(TIER_NAMES[d.tier] || d.tier)} stops at the end of what is paid. You will not pay twice.`, 'note-ok'); render(u); }
+        catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
+      });
       $('#acctManage')?.addEventListener('click', async () => {
         try { const { url } = await api('POST', '/portal'); location.href = url; }
         catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
@@ -170,37 +185,50 @@ if (acct) {
 }
 
 /* ---------------------------------------------------------------- account.html: a Studio owner's team */
+// 2026-12-04: the owner must never pay for someone no longer on the team, and must be able to put someone
+// back. The plan has exactly the places the team uses (5 included): taking someone off takes their place off the
+// next bill; putting them back (or anyone else) this month is free; a place past what is paid asks first.
+const dateText = (iso) => { const t = Date.parse(iso); return Number.isFinite(t) ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : ''; };
 async function team(box, m) {
   box.innerHTML = '<h3 style="margin:22px 0 6px">Your team</h3><p class="muted">Loading…</p>';
   let t;
   try { t = await api('GET', '/team'); } catch (e) { box.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  const money = (cents) => (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
   const draw = () => {
-    const free = t.seats - 1 - t.members.length;
-    box.innerHTML = `<h3 style="margin:22px 0 6px">Your team: ${t.seats} accounts</h3>
-      <p class="small muted" style="margin:0 0 10px">You, plus up to ${t.seats - 1} people. Each signs in to Cadence with their own Google account. ${free > 0 ? `${free} place${free === 1 ? '' : 's'} free.` : 'All places are taken: add accounts below.'}</p>
-      <ul class="team-list" style="list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px">${t.members.map((e, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e)}</span><button class="btn btn-ghost btn-sm" type="button" data-rm="${i}">Remove</button></li>`).join('')}</ul>
-      ${free > 0 ? `<form id="teamAdd" style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="friend@example.com" aria-label="Their Google email" style="flex:1;min-width:200px"><button class="btn btn-primary btn-sm" type="submit">Add</button></form>` : ''}
-      <div class="seats" role="group" aria-label="How many accounts" style="margin-top:16px">
-        <span class="seats-label">Accounts on the plan</span>
-        <button type="button" class="btn btn-ghost btn-sm" data-seat-step="-1" aria-label="One account fewer">&minus;</button>
-        <b id="seatWant">${t.seats}</b>
-        <button type="button" class="btn btn-ghost btn-sm" data-seat-step="1" aria-label="One account more">+</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="seatSave" hidden>Change to <span id="seatWant2"></span> accounts</button>
-      </div>
-      <p class="small muted" style="margin:4px 0 0">5 accounts are in the plan; each one more is $5 a month ($50 a year). Stripe adjusts your next bill for the days left.</p>`;
-    for (const b of $$('[data-rm]', box)) b.addEventListener('click', () => save(t.members.filter((_, i) => i !== Number(b.dataset.rm))));
-    $('#teamAdd', box)?.addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', e.target).value.trim(); if (v) save([...t.members, v]); });
-    let want = t.seats;
-    const showWant = () => { $('#seatWant', box).textContent = String(want); $('#seatWant2', box).textContent = String(want); $('#seatSave', box).hidden = want === t.seats; };
-    for (const b of $$('[data-seat-step]', box)) b.addEventListener('click', () => { want = Math.max(Math.max(5, t.members.length + 1), Math.min(100, want + Number(b.dataset.seatStep))); showWant(); });
-    $('#seatSave', box).addEventListener('click', async () => {
-      try { t = await api('POST', '/team/seats', { extra_seats: want - 5 }); draw(); flash($('#acctStatus'), `Your plan now covers ${t.seats} accounts.`, 'note-ok'); }
-      catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
-    });
+    const people = t.members.length + 1;
+    const until = t.paid_until ? dateText(t.paid_until) : '';
+    const freeNow = t.fixed ? t.seats - people : t.paid_places - people; // places paid this period nobody uses
+    const per = t.each ? `$${money(t.each)} a ${t.interval || 'month'}` : '';
+    box.innerHTML = `<h3 style="margin:22px 0 6px">Your team: ${people} ${people === 1 ? 'person' : 'people'}</h3>
+      <p class="small muted" style="margin:0 0 10px">You, plus everyone below. Each signs in to Cadence with their own Google account and keeps their own projects.
+        ${t.fixed ? `This plan covers ${t.seats} accounts.` : `The plan includes ${t.included} people; each one more is ${esc(per)}. ${t.renews && until ? `Your next bill, on ${esc(until)}, is for the ${Math.max(t.included, people)} places the team uses.` : ''}${freeNow > 0 && until ? ` ${freeNow} place${freeNow === 1 ? ' is' : 's are'} paid until ${esc(until)} and free to fill.` : ''}`}</p>
+      <ul class="team-list" style="list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px">${t.members.map((e, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e)}</span><button class="btn btn-ghost btn-sm" type="button" data-rm="${i}">Take off</button></li>`).join('')}</ul>
+      <form id="teamAdd" style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="friend@example.com" aria-label="Their Google email" style="flex:1;min-width:200px"><button class="btn btn-primary btn-sm" type="submit">Add</button></form>
+      <div id="teamAsk"></div>
+      ${t.removed.length ? `<h4 style="margin:18px 0 6px">Taken off</h4>
+        <p class="small muted" style="margin:0 0 8px">They lost Studio when you took them off, and their projects stayed on their own PC. Put someone back whenever you like${freeNow > 0 ? ': this month it costs nothing' : ''}.</p>
+        <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${t.removed.map((r, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(r.email)} <span class="small muted">· ${esc(dateText(r.at))}</span></span><button class="btn btn-ghost btn-sm" type="button" data-back="${i}">Put back</button></li>`).join('')}</ul>` : ''}`;
+    for (const b of $$('[data-rm]', box)) b.addEventListener('click', () => save(t.members.filter((_, i) => i !== Number(b.dataset.rm)), `${t.members[Number(b.dataset.rm)]} is off the team: they lost Studio now, and you stop paying for their place from your next bill.`));
+    for (const b of $$('[data-back]', box)) b.addEventListener('click', () => save([...t.members, t.removed[Number(b.dataset.back)].email], 'Put back: they have Studio again.'));
+    $('#teamAdd', box).addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', e.target).value.trim(); if (v) save([...t.members, v], 'Added. They sign in to Cadence with that Google account.'); });
   };
-  const save = async (members) => {
-    try { t = await api('POST', '/team', { members }); draw(); flash($('#acctStatus'), 'Team saved. Each person signs in to Cadence with that Google account.', 'note-ok'); }
-    catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
+  // a place past what is paid costs money: say how much, and only then add
+  const ask = (members, done, need) => {
+    const per = need.each ? `$${money(need.each)} a ${need.interval || 'month'}` : 'the price of a place';
+    $('#teamAsk', box).innerHTML = `<div class="note" style="margin-top:12px"><div>That needs <strong>${need.more} more place${need.more === 1 ? '' : 's'}</strong> on your plan: ${esc(per)} each. For the rest of this ${esc(need.interval || 'month')}, only the days left go on your next bill.
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" id="askYes">Add and pay</button><button class="btn btn-ghost btn-sm" type="button" id="askNo">Not now</button></div></div></div>`;
+    $('#askYes', box).addEventListener('click', () => save(members, done, true));
+    $('#askNo', box).addEventListener('click', () => { $('#teamAsk', box).innerHTML = ''; });
+  };
+  const save = async (members, done, confirm = false) => {
+    try {
+      t = await api('POST', '/team', { members, confirm });
+      draw();
+      flash($('#acctStatus'), t.warning ? esc(t.warning) : esc(done), t.warning ? 'note-warn' : 'note-ok');
+    } catch (e) {
+      if (e.status === 402 && e.body?.needs_confirm) return ask(members, done, e.body);
+      flash($('#acctStatus'), esc(e.message), 'note-warn');
+    }
   };
   draw();
 }

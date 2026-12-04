@@ -1129,6 +1129,9 @@ kbd {
   font-size: 0.9rem;
   color: var(--text-1);
 }
+/* a note with no icon: its one child takes the whole width (it was squeezed into the 20px icon column,
+   one word per line: account.html's "Bought Pro or Founders before 1.0?", found 2026-12-04) */
+.note > :only-child { grid-column: 1 / -1; }
 .note svg { color: var(--accent-text); margin-top: 2px; }
 .note strong { color: var(--text-0); }
 .note-warn { background: var(--warn-tint); border-color: transparent; }
