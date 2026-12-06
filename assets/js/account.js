@@ -53,10 +53,18 @@ async function api(method, path, body, needAuth = true) {
   return j;
 }
 export const me = () => api('GET', '/me');
+// only Stripe's own pages: an answer that names anything else is not followed
+const goStripe = (url) => {
+  let u = null; try { u = new URL(url); } catch (_) { /* not a link */ }
+  if (!u || u.protocol !== 'https:' || !/(^|\.)stripe\.com$/.test(u.hostname)) throw new Error('The payment page did not open. Try again in a minute.');
+  location.href = u.href;
+};
 export async function buy(plan, extraSeats = 0) {
   const { url } = await api('POST', '/checkout', { plan, extra_seats: extraSeats });
-  location.href = url;
+  goStripe(url);
 }
+// The Account page is never shown inside another site's frame (a see-through page over it could steer clicks)
+if (window.top !== window.self) { try { window.top.location = window.location.href; } catch (_) { document.documentElement.hidden = true; } }
 
 function billing() {
   const m = $('#billMonthly');
@@ -137,8 +145,8 @@ if (acct) {
         out.innerHTML = `<p class="small muted" style="margin:0 0 8px">Signed in as <strong>${esc(m.email)}</strong></p>
           <h2 style="margin:0 0 6px">${m.tier === 'trial' ? `Your free week: ${left} day${left === 1 ? '' : 's'} left` : m.ended ? `Your ${esc(TIER_NAMES[m.ended.tier] || m.ended.tier)} plan ended` : m.left_team ? 'You are no longer on a Studio team' : (m.trial_used ? 'Your free week is over' : 'No plan yet')}</h2>
           <p class="muted" style="margin:0 0 18px">${m.tier === 'trial' ? 'Cadence works fully until then. Keep it with the app ($8 once) or a plan.'
-            : m.ended ? `${m.ended.at ? `It ended on ${esc(dateText(m.ended.at))}. ` : ''}Your projects are all still on your PC, exactly as you left them. Take it again and everything opens as before${m.ended.tier === 'studio' ? ', with your team as you left it' : ''}.`
-            : m.left_team ? `${esc(m.left_team.owner_hint)} took this account off their Studio team${m.left_team.at ? ` on ${esc(dateText(m.left_team.at))}` : ''}. Your projects are all still on your PC. Ask them to put you back, or choose a plan of your own.`
+            : m.ended ? `${dateText(m.ended.at) ? `It ended on ${esc(dateText(m.ended.at))}. ` : ''}Your projects are all still on your PC, exactly as you left them. Take it again and everything opens as before${m.ended.tier === 'studio' ? ', with your team as you left it' : ''}.`
+            : m.left_team ? `${esc(m.left_team.owner_hint)} took this account off their Studio team${dateText(m.left_team.at) ? ` on ${esc(dateText(m.left_team.at))}` : ''}. Your projects are all still on your PC. Ask them to put you back, or choose a plan of your own.`
             : m.trial_used ? 'Your projects are safe on your PC. Buy Cadence or a plan and they open again.' : 'Open Cadence and sign in with this account: your free week starts there.'}</p>
           <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn btn-primary" href="pricing.html">See the prices</a>
@@ -173,11 +181,15 @@ if (acct) {
         catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
       });
       $('#acctManage')?.addEventListener('click', async () => {
-        try { const { url } = await api('POST', '/portal'); location.href = url; }
+        try { const { url } = await api('POST', '/portal'); goStripe(url); }
         catch (e) { flash($('#acctStatus'), esc(e.message), 'note-warn'); }
       });
     } catch (e) {
-      out.innerHTML += '';
+      // never left on "Checking your plan…" with no way on
+      out.innerHTML = `<p class="small muted" style="margin:0 0 8px">Signed in as <strong>${esc(u.email)}</strong></p>
+        <div class="actions" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" id="acctRetry" type="button">Try again</button><button class="btn btn-ghost" id="acctOutBtn" type="button">Sign out</button></div>`;
+      $('#acctRetry').addEventListener('click', () => render(u));
+      $('#acctOutBtn').addEventListener('click', () => signOutNow());
       flash($('#acctStatus'), '<strong>Could not check your plan right now.</strong> ' + esc(e.message), 'note-warn');
     }
   };
@@ -193,43 +205,71 @@ async function team(box, m) {
   box.innerHTML = '<h3 style="margin:22px 0 6px">Your team</h3><p class="muted">Loading…</p>';
   let t;
   try { t = await api('GET', '/team'); } catch (e) { box.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
-  const money = (cents) => (cents % 100 ? (cents / 100).toFixed(2) : String(cents / 100));
+  const money = (cents) => { const c = Number(cents) || 0; return c % 100 ? (c / 100).toFixed(2) : String(c / 100); };
+  const n = (x) => Math.max(0, Math.floor(Number(x) || 0)); // a number from the server, shown as a number and nothing else
+  // Attack round 4 (2026-12-06): every change says which team it was made on (`version`), so a second click
+  // before the first answer, or a tab left open, is refused instead of silently putting back people taken off;
+  // and nothing can be clicked while a change is on its way.
+  let busy = false;
+  const setBusy = (on) => { busy = on; box.setAttribute('aria-busy', on ? 'true' : 'false'); for (const el of $$('button, input', box)) el.disabled = on; };
   const draw = () => {
     const people = t.members.length + 1;
+    const covered = t.covered ?? t.members.length;
+    const waiting = t.members.length - covered; // listed, but past the places the plan has: no Studio yet
     const until = t.paid_until ? dateText(t.paid_until) : '';
-    const freeNow = t.fixed ? t.seats - people : t.paid_places - people; // places paid this period nobody uses
-    const per = t.each ? `$${money(t.each)} a ${t.interval || 'month'}` : '';
+    const freeNow = Math.max(0, n(t.fixed ? t.seats : t.paid_places) - people); // places paid this period nobody uses
+    const per = t.each ? `$${money(t.each)} a ${t.interval === 'year' ? 'year' : 'month'}` : '';
     box.innerHTML = `<h3 style="margin:22px 0 6px">Your team: ${people} ${people === 1 ? 'person' : 'people'}</h3>
       <p class="small muted" style="margin:0 0 10px">You, plus everyone below. Each signs in to Cadence with their own Google account and keeps their own projects.
-        ${t.fixed ? `This plan covers ${t.seats} accounts.` : `The plan includes ${t.included} people; each one more is ${esc(per)}. ${t.renews && until ? `Your next bill, on ${esc(until)}, is for the ${Math.max(t.included, people)} places the team uses.` : ''}${freeNow > 0 && until ? ` ${freeNow} place${freeNow === 1 ? ' is' : 's are'} paid until ${esc(until)} and free to fill.` : ''}`}</p>
-      <ul class="team-list" style="list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px">${t.members.map((e, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e)}</span><button class="btn btn-ghost btn-sm" type="button" data-rm="${i}">Take off</button></li>`).join('')}</ul>
+        ${t.fixed ? `This plan covers ${n(t.seats)} accounts.` : `The plan includes ${n(t.included)} people; each one more is ${esc(per)}. ${t.renews && until ? `Your next bill, on ${esc(until)}, is for ${n(t.seats)} places.` : ''}${freeNow > 0 && until ? ` ${freeNow} place${freeNow === 1 ? ' is' : 's are'} paid until ${esc(until)} and free to fill.` : ''}`}</p>
+      ${waiting > 0 ? `<div class="note note-warn" style="margin:0 0 10px"><div>The last ${waiting} ${waiting === 1 ? 'person' : 'people'} below ${waiting === 1 ? 'has' : 'have'} no Studio yet: your plan has places for ${covered + 1}. Give them a place, or take someone off.
+        <div style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" id="teamGrow">Give them a place</button></div></div></div>` : ''}
+      <ul class="team-list" style="list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px">${t.members.map((e, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(e)}${i >= covered ? ' <span class="small muted">· no place yet</span>' : ''}</span><button class="btn btn-ghost btn-sm" type="button" data-rm="${i}">Take off</button></li>`).join('')}</ul>
       <form id="teamAdd" style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="friend@example.com" aria-label="Their Google email" style="flex:1;min-width:200px"><button class="btn btn-primary btn-sm" type="submit">Add</button></form>
       <div id="teamAsk"></div>
       ${t.removed.length ? `<h4 style="margin:18px 0 6px">Taken off</h4>
         <p class="small muted" style="margin:0 0 8px">They lost Studio when you took them off, and their projects stayed on their own PC. Put someone back whenever you like${freeNow > 0 ? ': this month it costs nothing' : ''}.</p>
         <ul style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${t.removed.map((r, i) => `<li style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(r.email)} <span class="small muted">· ${esc(dateText(r.at))}</span></span><button class="btn btn-ghost btn-sm" type="button" data-back="${i}">Put back</button></li>`).join('')}</ul>` : ''}`;
-    for (const b of $$('[data-rm]', box)) b.addEventListener('click', () => save(t.members.filter((_, i) => i !== Number(b.dataset.rm)), `${t.members[Number(b.dataset.rm)]} is off the team: they lost Studio now, and you stop paying for their place from your next bill.`));
+    for (const b of $$('[data-rm]', box)) b.addEventListener('click', () => {
+      const who = t.members[Number(b.dataset.rm)];
+      // their place comes off the bill only when the team is bigger than what the plan includes
+      const saves = !t.fixed && people > n(t.included) && Number(b.dataset.rm) < covered;
+      save(t.members.filter((_, i) => i !== Number(b.dataset.rm)), `${who} is off the team: they lost Studio now${saves ? ', and you stop paying for their place from your next bill' : ''}.`);
+    });
     for (const b of $$('[data-back]', box)) b.addEventListener('click', () => save([...t.members, t.removed[Number(b.dataset.back)].email], 'Put back: they have Studio again.'));
+    $('#teamGrow', box)?.addEventListener('click', () => save(t.members, 'Done: everyone on the team has Studio.', { grow: true }));
     $('#teamAdd', box).addEventListener('submit', (e) => { e.preventDefault(); const v = $('input', e.target).value.trim(); if (v) save([...t.members, v], 'Added. They sign in to Cadence with that Google account.'); });
   };
-  // a place past what is paid costs money: say how much, and only then add
-  const ask = (members, done, need) => {
-    const per = need.each ? `$${money(need.each)} a ${need.interval || 'month'}` : 'the price of a place';
-    $('#teamAsk', box).innerHTML = `<div class="note" style="margin-top:12px"><div>That needs <strong>${need.more} more place${need.more === 1 ? '' : 's'}</strong> on your plan: ${esc(per)} each. For the rest of this ${esc(need.interval || 'month')}, only the days left go on your next bill.
+  // a place past what is paid costs money: say how much, and only a yes to THAT number adds
+  const ask = (members, done, need, opts) => {
+    const more = n(need.more);
+    const unit = need.interval === 'year' ? 'year' : 'month';
+    const per = need.each ? `$${money(need.each)} a ${unit}` : 'the price of a place';
+    $('#teamAsk', box).innerHTML = `<div class="note" style="margin-top:12px"><div>That needs <strong>${more} more place${more === 1 ? '' : 's'}</strong> on your plan: ${esc(per)} each. Your card is charged now for the days left in this ${unit}, then ${esc(per)} each with your plan.
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-primary btn-sm" type="button" id="askYes">Add and pay</button><button class="btn btn-ghost btn-sm" type="button" id="askNo">Not now</button></div></div></div>`;
-    $('#askYes', box).addEventListener('click', () => save(members, done, true));
+    $('#askYes', box).addEventListener('click', () => save(members, `${done} ${more} place${more === 1 ? ' was' : 's were'} added to your plan.`, { ...opts, confirm: more }));
     $('#askNo', box).addEventListener('click', () => { $('#teamAsk', box).innerHTML = ''; });
   };
-  const save = async (members, done, confirm = false) => {
+  const save = async (members, done, opts = {}) => {
+    if (busy) return;
+    setBusy(true);
     try {
-      t = await api('POST', '/team', { members, confirm });
+      t = await api('POST', '/team', { members, version: t.version, ...(opts.confirm ? { confirm: opts.confirm } : {}), ...(opts.grow ? { grow: true } : {}) });
       draw();
       flash($('#acctStatus'), t.warning ? esc(t.warning) : esc(done), t.warning ? 'note-warn' : 'note-ok');
     } catch (e) {
-      if (e.status === 402 && e.body?.needs_confirm) return ask(members, done, e.body);
+      // the team changed elsewhere: show it as it is now, change nothing
+      if (e.status === 409 && e.body?.stale && e.body.team) { t = e.body.team; draw(); flash($('#acctStatus'), esc(e.message), 'note-warn'); return; }
+      setBusy(false);
+      if (e.status === 402 && e.body?.needs_confirm) return ask(members, done, e.body, opts);
       flash($('#acctStatus'), esc(e.message), 'note-warn');
-    }
+    } finally { setBusy(false); }
   };
+  // back on this tab: the team may have changed in another one
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || busy || !box.isConnected) return;
+    try { const fresh = await api('GET', '/team'); if (fresh.version !== t.version) { t = fresh; draw(); } } catch (_) { /* keep what is shown */ }
+  });
   draw();
 }
 
@@ -261,6 +301,10 @@ if (appLink) {
   const q = new URLSearchParams(location.search);
   const code = (q.get('c') || '').toUpperCase();
   const keyB64 = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+  // Cadence 1.0.2 and later listen on this computer for the hand-over (src/pro.js signIn): the token goes to
+  // 127.0.0.1 here, never through our server, so a link sent to someone else cannot give their account away.
+  // Older apps (no p) still collect it from the server.
+  const port = /^\d{4,5}$/.test(q.get('p') || '') && Number(q.get('p')) >= 1024 && Number(q.get('p')) <= 65535 ? Number(q.get('p')) : null;
   const status = $('#appLinkStatus');
   const b64u = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const fromB64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
@@ -269,6 +313,11 @@ if (appLink) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const plain = new TextEncoder().encode(JSON.stringify({ refreshToken: u.refreshToken, email: u.email, uid: u.uid }));
     const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+    if (port) {
+      // the browser goes to the Cadence on THIS computer, which shows "You are signed in"
+      location.href = `http://127.0.0.1:${port}/cadence-signin?c=${encodeURIComponent(code)}&d=${encodeURIComponent(b64u(iv) + '.' + b64u(ct))}`;
+      return;
+    }
     await api('POST', '/link', { c: code, data: b64u(iv) + '.' + b64u(ct) }, false);
     appLink.innerHTML = `<h2 style="margin:0 0 8px">You are signed in.</h2><p>Go back to Cadence: it shows <strong>${esc(u.email)}</strong> in a few seconds. You can close this tab.</p>`;
   }
@@ -298,7 +347,7 @@ if (ask && API) {
         <button class="btn btn-primary" type="button" id="askPayBtn">Pay for it with Stripe</button>
         <p class="small muted" style="margin-top:10px">Your card and email go to Stripe only. The plan appears on your child&rsquo;s account by itself.</p>`;
       $('#askPayBtn').addEventListener('click', async () => {
-        try { const r = await api('POST', '/ask/checkout', { c }, false); location.href = r.url; }
+        try { const r = await api('POST', '/ask/checkout', { c }, false); goStripe(r.url); }
         catch (e) { flash($('#askStatus'), esc(e.message), 'note-warn'); }
       });
     }).catch(() => { });
