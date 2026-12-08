@@ -71,7 +71,7 @@
     <h1>Everything, in the order you need it.</h1>
     <p class="lede">
       Install, connect Roblox Studio, animate a rig, export it, and — if you want — hand the whole
-      thing to Claude. Written against Cadence <span data-version>1.0.1</span>.
+      thing to Claude. Written against Cadence <span data-version>1.0.2</span>.
     </p>
   </div>
 
@@ -381,6 +381,17 @@
           There is also a quality checker. It sweeps an animation for rotation pops over 35&deg; or
           position jumps over 3 studs in a single frame, joints that were never animated,
           non-orthonormal or degenerate transforms, and a held pose after the last keyframe.
+        </p>
+        <h3>Notes on a frame</h3>
+        <p>
+          Put the playhead on a frame and press <strong>Add a note</strong> in the
+          Inspector, under <strong>Notes</strong>. A note can be about the whole frame or about the
+          selected body part ("The punch lands too soft. Hold it 2 frames longer."). Each note
+          shows who wrote it, and can be answered, ticked <strong>Done</strong>, edited or deleted;
+          <kbd>Ctrl</kbd><kbd>Z</kbd> works on notes too. A small yellow mark on the timeline ruler
+          shows every frame with a note still to do (grey when all are done): click it to go there.
+          Notes are saved with the project and travel in a live session, so a team can leave each
+          other notes. They are never sent to Roblox.
         </p>
       </section>
 

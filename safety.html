@@ -74,7 +74,7 @@
         connect to, every folder it writes to, and how each door is locked &mdash; and the hash checker below
         works on the file you just downloaded, in your browser, with nothing uploaded.
       </p>
-      <p class="small muted">Written against Cadence <span data-version>1.0.1</span>. If any line here stops being true, that is a bug: write to <a href="mailto:help@corvexsa.com">help@corvexsa.com</a>.</p>
+      <p class="small muted">Written against Cadence <span data-version>1.0.2</span>. If any line here stops being true, that is a bug: write to <a href="mailto:help@corvexsa.com">help@corvexsa.com</a>.</p>
     </div>
 
     <div class="proof-grid">
@@ -89,6 +89,7 @@
             <tbody>
               <tr><th scope="row"><code>127.0.0.1:35747</code></th><td>The Studio bridge. The Roblox Studio plugin polls it. Bound to your own machine, and it refuses any request a web browser makes.</td><td>While the app runs</td></tr>
               <tr><th scope="row"><code>127.0.0.1:35748</code></th><td>The MCP endpoint Claude talks to. Your own machine only, and it refuses any request a web browser makes.</td><td>While the app runs</td></tr>
+              <tr><th scope="row"><code>127.0.0.1</code>, a port picked for one sign-in</th><td>Signing in. Your browser hands your Google sign-in to the app on this computer, locked with a key only the app has. It takes that one answer and closes, so a sign-in link sent to someone else signs nobody in.</td><td>Only while you sign in (ten minutes at most)</td></tr>
               <tr><th scope="row"><code>cadence-api.corvexsa.com</code>, <code>securetoken.googleapis.com</code></th><td>Your Cadence account: the app sends your Google sign-in and gets back what the account has (the free week, the app, a plan), signed so it cannot be faked.</td><td>When you sign in, buy, and when the app opens online</td></tr>
               <tr><th scope="row"><code>users.roblox.com</code></th><td>One request that turns a username into a user ID.</td><td>Only when you type a username to load an avatar</td></tr>
               <tr><th scope="row"><code>assetdelivery.roblox.com</code></th><td>Fetches the meshes and textures a rig uses, by asset ID, and keeps them on disk.</td><td>Only when a rig you load uses a Roblox asset</td></tr>
@@ -137,17 +138,17 @@
         <p>These are the published SHA-256 hashes of the current builds. The same numbers are on <a href="index.html#download">the download page</a> and on the GitHub release.</p>
         <div class="grid grid-2" style="margin-bottom:16px">
           <div class="panel" style="padding:18px 20px">
-            <b style="color:var(--text-0)">Installer</b> &middot; <code data-file="installer">Cadence-Animator-Setup-1.0.1.exe</code> &middot; <span data-size-installer>79.5 MB</span>
+            <b style="color:var(--text-0)">Installer</b> &middot; <code data-file="installer">Cadence-Animator-Setup-1.0.2.exe</code> &middot; <span data-size-installer>79.5 MB</span>
             <details class="hash" data-build="installer" open>
               <summary>Verify this file (SHA-256)</summary>
-              <code>2d2b15f0ea0bd1b63f3aa7a9f011e2719c8f591d1c44b8dd67b80acd5b9b805c</code>
+              <code>f94d8ae43e3f2ce94c5553aafd59f56b3d08e8dd0b6cd6039136564eb4bf27f8</code>
             </details>
           </div>
           <div class="panel" style="padding:18px 20px">
-            <b style="color:var(--text-0)">Portable</b> &middot; <code data-file="portable">Cadence-Animator-1.0.1.exe</code> &middot; <span data-size-portable>79.1 MB</span>
+            <b style="color:var(--text-0)">Portable</b> &middot; <code data-file="portable">Cadence-Animator-1.0.2.exe</code> &middot; <span data-size-portable>79.1 MB</span>
             <details class="hash" data-build="portable" open>
               <summary>Verify this file (SHA-256)</summary>
-              <code>0075bcaaea325c21c2b77eaffc08a1d20cfc352fd3b7aa44fd0ba13f9ec1370e</code>
+              <code>3b04b9a5070cfd467e89c2a947c4feb75f42ef43815c97115a6099408c7c2455</code>
             </details>
           </div>
         </div>
@@ -155,13 +156,13 @@
         <div class="verify" id="verify">
           <label class="dropzone" id="dropzone" for="verifyFile">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-            <b>Drag your downloaded <span data-file="installer">Cadence-Animator-Setup-1.0.1.exe</span> here, or click to choose it</b>
+            <b>Drag your downloaded <span data-file="installer">Cadence-Animator-Setup-1.0.2.exe</span> here, or click to choose it</b>
             <small>SHA-256 is computed locally with WebCrypto and compared with the hashes above. This page has no server to send your file to; you can pull the network cable first and it works the same.</small>
             <input type="file" id="verifyFile" accept=".exe,application/octet-stream">
           </label>
           <div class="note verify-result" id="verifyResult" aria-live="polite"></div>
           <p class="small muted">Prefer the command line? In PowerShell, in your Downloads folder:</p>
-          <pre><code>Get-FileHash .\<span data-file="installer">Cadence-Animator-Setup-1.0.1.exe</span> -Algorithm SHA256</code></pre>
+          <pre><code>Get-FileHash .\<span data-file="installer">Cadence-Animator-Setup-1.0.2.exe</span> -Algorithm SHA256</code></pre>
           <p class="small muted">The 64 hex characters it prints must equal the installer hash above, letter for letter (case does not matter). If they differ, do not run the file: delete it and download again from this site.</p>
         </div>
       </article>
@@ -171,8 +172,8 @@
         <h2>Look the file up by its hash.</h2>
         <p>These links open VirusTotal&rsquo;s report for each build&rsquo;s exact SHA-256. If nobody has submitted that file yet, VirusTotal offers to scan your copy, which takes a minute.</p>
         <ul>
-          <li><a href="https://www.virustotal.com/gui/file/2d2b15f0ea0bd1b63f3aa7a9f011e2719c8f591d1c44b8dd67b80acd5b9b805c" data-vt="installer">Installer on VirusTotal</a></li>
-          <li><a href="https://www.virustotal.com/gui/file/0075bcaaea325c21c2b77eaffc08a1d20cfc352fd3b7aa44fd0ba13f9ec1370e" data-vt="portable">Portable build on VirusTotal</a></li>
+          <li><a href="https://www.virustotal.com/gui/file/f94d8ae43e3f2ce94c5553aafd59f56b3d08e8dd0b6cd6039136564eb4bf27f8" data-vt="installer">Installer on VirusTotal</a></li>
+          <li><a href="https://www.virustotal.com/gui/file/3b04b9a5070cfd467e89c2a947c4feb75f42ef43815c97115a6099408c7c2455" data-vt="portable">Portable build on VirusTotal</a></li>
         </ul>
         <p class="src">An unsigned Electron app can pick up a heuristic flag from one scanner among seventy; that is what &ldquo;unsigned&rdquo; costs.</p>
       </article>
